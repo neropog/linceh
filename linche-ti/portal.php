@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 session_name('linche_cliente');
-session_set_cookie_params(['httponly'=>true, 'samesite'=>'Lax', 'path'=>'/']);
+session_set_cookie_params(['httponly'=>true, 'samesite'=>'Lax', 'path'=>'/', 'secure'=>getenv('RENDER') === 'true' || (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')]);
 session_start();
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
@@ -17,8 +17,27 @@ function ir($aba) { header('Location: portal.php?aba='.rawurlencode($aba), true,
 $_SESSION['token'] ??= bin2hex(random_bytes(32));
 function token() { echo '<input type="hidden" name="token" value="'.h($_SESSION['token']).'">'; }
 try {
-  $cfg = json_decode(file_get_contents(getenv('LINCHE_CONFIG') ?: getenv('LOCALAPPDATA').'/LincheTI/banco.json'), true, 512, JSON_THROW_ON_ERROR);
-  $db = new PDO('mysql:host=127.0.0.1;dbname=linche_portal;charset=utf8mb4',$cfg['usuario'],$cfg['senha'],[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_EMULATE_PREPARES=>false]);
+  $opcoes = [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_EMULATE_PREPARES => false];
+  $host = getenv('DB_HOST');
+  if ($host !== false && $host !== '') {
+    $porta = getenv('DB_PORT') ?: '3306';
+    $banco = getenv('DB_NAME') ?: 'linche_portal';
+    $usuario = getenv('DB_USER');
+    $senhaBanco = getenv('DB_PASSWORD');
+    if ($usuario === false || $senhaBanco === false) {
+      throw new RuntimeException('Configuração do banco incompleta.');
+    }
+    $opcoes[PDO::MYSQL_ATTR_SSL_CA] = getenv('DB_SSL_CA') ?: '/etc/ssl/certs/ca-certificates.crt';
+    $opcoes[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = true;
+  } else {
+    $host = '127.0.0.1';
+    $porta = '3306';
+    $banco = 'linche_portal';
+    $cfg = json_decode(file_get_contents(getenv('LINCHE_CONFIG') ?: getenv('LOCALAPPDATA').'/LincheTI/banco.json'), true, 512, JSON_THROW_ON_ERROR);
+    $usuario = $cfg['usuario'];
+    $senhaBanco = $cfg['senha'];
+  }
+  $db = new PDO("mysql:host=$host;port=$porta;dbname=$banco;charset=utf8mb4", $usuario, $senhaBanco, $opcoes);
   function consulta($sql,$params=[]) { global $db; $q=$db->prepare($sql); $q->execute($params); return $q; }
   $id = $_SESSION['cliente'] ?? 0;
   if ($_SERVER['REQUEST_METHOD']==='POST') {
@@ -57,7 +76,7 @@ try {
     }
   }
 } catch(DomainException $e) { $erro=$e->getMessage(); }
-catch(Throwable $e) { http_response_code(503); $erro='Banco indisponível. Execute iniciar.ps1 na pasta do projeto.'; }
+catch(Throwable $e) { http_response_code(503); $erro=(getenv('RENDER') === 'true' ? 'Banco indisponível. Tente novamente mais tarde.' : 'Banco indisponível. Execute iniciar.ps1 na pasta do projeto.'); }
 $cliente = isset($db) && !empty($_SESSION['cliente']) ? consulta('SELECT nome,plano FROM clientes WHERE id=?',[$_SESSION['cliente']])->fetch() : null;
 ?><!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Área do cliente | Linche TI</title><link rel="icon" href="imagens/favicon-linche.jpg"><link rel="stylesheet" href="portal.css"><link rel="stylesheet" href="experiencia.css"><script src="experiencia.js" defer></script><link rel="stylesheet" href="acessibilidade.css"><script src="acessibilidade.js" defer></script></head>

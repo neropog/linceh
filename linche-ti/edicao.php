@@ -2,7 +2,7 @@
 // O painel lê uma edição compartilhada por hora. Sem rede, usa a última edição disponível.
 function edicaoBase(bool $forcar = false): array {
     $base = json_decode(file_get_contents(__DIR__.'/noticias.json'), true);
-    $pasta = dirname(getenv('LINCHE_CONFIG') ?: getenv('LOCALAPPDATA').'/LincheTI/banco.json');
+    $pasta = getenv('LINCHE_CACHE_DIR') ?: dirname(getenv('LINCHE_CONFIG') ?: getenv('LOCALAPPDATA').'/LincheTI/banco.json');
     $cache = $pasta.'/noticias.json';
     $anterior = is_file($cache) ? json_decode(file_get_contents($cache), true) : null;
     $edicao = $anterior ?: $base;
@@ -67,7 +67,7 @@ require_once __DIR__.'/importador.php';
 
 function edicaoNoticias(bool $forcar = false): array {
     $edicao = edicaoBase($forcar);
-    $pasta = dirname(getenv('LINCHE_CONFIG') ?: getenv('LOCALAPPDATA').'/LincheTI/banco.json');
+    $pasta = getenv('LINCHE_CACHE_DIR') ?: dirname(getenv('LINCHE_CONFIG') ?: getenv('LOCALAPPDATA').'/LincheTI/banco.json');
     $fontes = [
         ['AWS Brasil','https://aws.amazon.com/pt/blogs/aws-brasil/feed/','amazon.com'],
         ['Tecnoblog','https://tecnoblog.net/feed/','tecnoblog.net'],
