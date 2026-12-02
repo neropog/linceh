@@ -1,6 +1,5 @@
 "use strict";
 
-// Aplica preferências antes de renderizar o conteúdo.
 
 const aparencia = (() => {
   const raiz = document.documentElement;
@@ -128,7 +127,6 @@ const origemPortal = location.hostname === "linceh.onrender.com"
   : location.protocol === "file:" ? "http://127.0.0.1:43829/" : "";
 
 function iniciarEntradas() {
-  // A animação roda uma vez por bloco. O CSS respeita a preferência de movimento.
   if ("IntersectionObserver" in window) {
     const observador = new IntersectionObserver((entradas) => {
       for (const entrada of entradas) {
@@ -231,7 +229,6 @@ function iniciarInclinacaoCards() {
     espaco.addEventListener("pointermove", (evento) => {
       if (!podeInclinar.matches || evento.pointerType !== "mouse") return;
 
-      // Medimos o contêiner estável para o giro do card não deslocar a referência.
       const area = espaco.getBoundingClientRect();
       const x = Math.min(1, Math.max(0, (evento.clientX - area.left) / area.width));
       const y = Math.min(1, Math.max(0, (evento.clientY - area.top) / area.height));
@@ -268,7 +265,6 @@ function iniciarAvisoCookies() {
     try {
       localStorage.setItem(chaveAviso, "dispensado");
     } catch {
-      // Mesmo com armazenamento indisponível, o aviso fecha nesta visita.
     }
   });
 }
@@ -298,7 +294,6 @@ function iniciarSubmenu() {
 }
 
 function iniciarModais() {
-  // O CSS controla a abertura pelo :target. Aqui cuidamos do teclado e do foco.
   const fundo = document.querySelectorAll(".cabecalho, main, .rodape, .pular, .aviso-cookies");
   let modalAtual = null;
   let linkDeOrigem = null;
@@ -396,7 +391,6 @@ function iniciarModais() {
 }
 
 function iniciarCatalogo() {
-  // O catálogo continua completo quando o JavaScript está desativado.
   const palco = document.querySelector(".servicos-grid");
   if (!palco) return;
   const cenas = [...palco.querySelectorAll("article")];
@@ -689,7 +683,6 @@ function iniciarAcessibilidade() {
 function iniciarLeituraNoticias() {
   if (!document.querySelector(".leitura")) return;
 
-  // Atualiza apenas o texto das notícias, preservando o restante do portal.
   const intervaloNoticias = 60 * 60 * 1000;
   let ultimaLeitura = Date.now();
   let consultando = false;
@@ -721,7 +714,6 @@ function iniciarLeituraNoticias() {
       const ancora = idVisivel && document.getElementById(idVisivel);
       if (ancora) window.scrollBy(0, ancora.getBoundingClientRect().top - topo);
     } catch {
-      // Durante uma queda de rede, a edição atual continua disponível para leitura.
     } finally {
       consultando = false;
     }
@@ -729,8 +721,6 @@ function iniciarLeituraNoticias() {
   setInterval(atualizarLeitura, 60000);
   document.addEventListener("visibilitychange", atualizarLeitura);
 
-  // A abertura por toque ou teclado é nativa do elemento details.
-  // Só recolhemos ao sair quando foi o próprio ponteiro que abriu a ficha.
   function fichaDoPonteiro(evento) {
     if (evento.pointerType !== "mouse") return null;
     const artigo = evento.target.closest(".leitura article");

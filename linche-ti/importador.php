@@ -19,7 +19,6 @@ function extrairMaterias(string $texto, string $nome, string $dominio): array
         $html = preg_replace('~<figure\b[^>]*>.*?</figure>~is','',(string)$item->description);
         if (preg_match('~<p\b[^>]*>(.+?)</p>~is',$html,$paragrafo)) $html = $paragrafo[1];
         $descricao = limparFeed($html);
-        // Muitos artigos da AWS começam pela assinatura dos autores.
         $descricao = preg_replace('/^Por .{3,260}?[.!?]\s+(?=\p{Lu})/u','',$descricao);
         $descricao = preg_replace('/\s+(?:The post|O post) .+$/iu','',$descricao);
         $frases = preg_split('/(?<=[.!?])\s+(?=\p{Lu})/u', $descricao, 3);

@@ -7,30 +7,31 @@
 
 :root {
   color-scheme: light dark;
-  --lavanda: #c4c4e2;
-  --indigo: #4e4e73;
-  --damasco: #ffdda3;
-  --coral: #f96436;
-  --fundo: light-dark(#f2f2fa, #111321);
-  --papel: light-dark(#fbfbff, #1b1e31);
-  --tinta: light-dark(#23223b, #f1efff);
-  --suave: light-dark(#514f6b, #c8c9df);
-  --linha: light-dark(var(--lavanda), #444763);
-  --faixa: light-dark(#e4e4f4, #181b2d);
-  --relevo: light-dark(#e9e8f7, #292d46);
-  --campo: light-dark(#fff, #121424);
-  --borda-campo: light-dark(#8585a6, #767a9a);
-  --laranja: light-dark(#a0351c, #ffab91);
-  --laranja-escuro: light-dark(#7a2714, #ffd0bf);
-  --acao: light-dark(var(--coral), #ff997d);
-  --acao-hover: light-dark(#ff8b64, #ffb09a);
-  --acao-tinta: #231729;
-  --escuro: light-dark(var(--indigo), #181c30);
-  --painel-profundo: light-dark(#343454, #141727);
-  --tinta-em-painel: #faf8ff;
-  --suave-em-painel: #e4e3f5;
-  --realce-em-painel: light-dark(var(--damasco), #f2d3a1);
-  --foco: light-dark(#454178, #c1bbff);
+  --areia-suave: #e0d6bc;
+  --verde-folhagem: #3d5b35;
+  --areia: #dfcc9f;
+  --carmim: #bf163d;
+  --fundo: light-dark(#f7eff1, #121a13);
+  --papel: light-dark(#fff8f9, #1d291e);
+  --tinta: light-dark(#202b20, #f7eff1);
+  --suave: light-dark(#4d5945, #cbd4bf);
+  --linha: light-dark(var(--areia-suave), #465741);
+  --faixa: light-dark(#e9eadb, #18231a);
+  --relevo: light-dark(#f1e5cf, #2b3b2a);
+  --campo: light-dark(#fffcfa, #151e16);
+  --borda-campo: light-dark(#7a8263, #839478);
+  --destaque: light-dark(var(--carmim), #ff94aa);
+  --destaque-hover: light-dark(#8d102e, #ffc3cd);
+  --acao: light-dark(var(--carmim), #ff94aa);
+  --acao-hover: light-dark(#9c1233, #ffc3cd);
+  --acao-tinta: light-dark(#fff8f9, #39121d);
+  --escuro: light-dark(#25432a, #203624);
+  --painel-profundo: light-dark(#162b1a, #101e14);
+  --tinta-em-painel: #fff8f9;
+  --suave-em-painel: #e5e9d6;
+  --realce-em-painel: var(--areia);
+  --tinta-em-realce: #202b20;
+  --foco: light-dark(#325630, #e7d694);
 }
 
 :root[data-tema="claro"] { color-scheme: light; }
@@ -43,15 +44,15 @@
   letter-spacing: -.035em;
 }
 
-.marca-ti { color: var(--laranja); }
+.marca-ti { color: var(--destaque); }
 .marca .simbolo {
   width: 2.25rem;
   height: 2.25rem;
   object-fit: contain;
-  background: light-dark(transparent, #fbfbff);
+  background: light-dark(transparent, #fff8f9);
   padding: 2px;
 }
-.rodape .simbolo { background: #fbfbff; }
+.rodape .simbolo { background: #fff8f9; }
 .control.tema {
   display: inline-grid;
   place-items: center;
@@ -68,11 +69,10 @@
 .tema-sol, .tema[aria-pressed="true"] .tema-lua { display: none; }
 .tema[aria-pressed="true"] .tema-sol { display: inline; }
 
-/* Varredura de tubo com bordas difusas e sem cintilação. */
 body::after {
-  --linha-crt: light-dark(#4e4e730b, #c4c4e20d);
-  --brilho-crt: light-dark(#ffffff2b, #c4c4e20e);
-  --vinheta-crt: light-dark(#4e4e730b, #08091b38);
+  --linha-crt: light-dark(#25432a0b, #dfcc9f0d);
+  --brilho-crt: light-dark(#ffffff2b, #dfcc9f0e);
+  --vinheta-crt: light-dark(#25432a0b, #0c170f38);
   content: "";
   position: fixed;
   inset: 0;
