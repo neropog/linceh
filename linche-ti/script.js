@@ -59,8 +59,6 @@ function concluirTroca() {
     slide.style.removeProperty("z-index");
   });
 }
-movimentoReduzido.addEventListener("change", concluirTroca);
-
 controlesSlide.hidden = false;
 function trocarSlide(direcao) {
   concluirTroca();
@@ -86,11 +84,16 @@ function trocarSlide(direcao) {
 const pausaSlide = document.querySelector("#pausa-slide");
 let pausado = movimentoReduzido.matches;
 let temporizador;
-function agendarSlide() {
-  clearTimeout(temporizador);
+
+function atualizarPausa() {
   pausaSlide.textContent = pausado ? "Retomar" : "Pausar";
   pausaSlide.setAttribute("aria-label", pausado ? "Retomar apresentação" : "Pausar apresentação");
   posicaoSlide.setAttribute("aria-live", pausado ? "polite" : "off");
+  agendarSlide();
+}
+
+function agendarSlide() {
+  clearTimeout(temporizador);
   if (pausado || document.hidden) return;
   temporizador = setTimeout(() => {
     trocarSlide(1);
@@ -98,14 +101,21 @@ function agendarSlide() {
   }, 10000);
 }
 pausaSlide.hidden = false;
-pausaSlide.addEventListener("click", () => { pausado = !pausado; agendarSlide(); });
+pausaSlide.addEventListener("click", () => {
+  pausado = !pausado;
+  atualizarPausa();
+});
 controlesSlide.addEventListener("click", evento => {
   const botao = evento.target.closest("[data-slide]");
   if (botao) { trocarSlide(Number(botao.dataset.slide)); agendarSlide(); }
 });
 document.addEventListener("visibilitychange", agendarSlide);
-movimentoReduzido.addEventListener("change", () => { pausado = movimentoReduzido.matches; agendarSlide(); });
-agendarSlide();
+movimentoReduzido.addEventListener("change", () => {
+  concluirTroca();
+  pausado = movimentoReduzido.matches;
+  atualizarPausa();
+});
+atualizarPausa();
 
 const podeInclinar = matchMedia("(any-hover: hover) and (prefers-reduced-motion: no-preference)");
 for (const espaco of document.querySelectorAll("[data-tilt]")) {

@@ -16,10 +16,18 @@ async function atualizarLeitura() {
     ultimaLeitura = Date.now();
     if (atual.textContent === nova.textContent) return;
     nova.querySelector("details").open = atual.querySelector("details").open;
-    const visivel = [...atual.querySelectorAll("article[id], li[id]")].find(item => item.getBoundingClientRect().bottom > 0 && item.getBoundingClientRect().top < innerHeight);
-    const topo = visivel?.getBoundingClientRect().top;
+    let idVisivel;
+    let topo;
+    for (const item of atual.querySelectorAll("article[id], li[id]")) {
+      const area = item.getBoundingClientRect();
+      if (area.bottom > 0 && area.top < innerHeight) {
+        idVisivel = item.id;
+        topo = area.top;
+        break;
+      }
+    }
     atual.replaceWith(nova);
-    const ancora = visivel && document.getElementById(visivel.id);
+    const ancora = idVisivel && document.getElementById(idVisivel);
     if (ancora) window.scrollBy(0, ancora.getBoundingClientRect().top - topo);
   } catch {
     // Durante uma queda de rede, a edição atual continua disponível para leitura.

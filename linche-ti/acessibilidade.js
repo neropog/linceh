@@ -1,5 +1,6 @@
 (() => {
   const abrir = document.querySelector(".abrir-acessibilidade");
+  if (!abrir) return;
   const raiz = document.documentElement;
   const chave = "linche-ti.acessibilidade";
   let preferencias = {};

@@ -1,11 +1,5 @@
 <?php
 if (!isset($cliente) || !$cliente) { http_response_code(404); exit; }
-$totais = consulta("SELECT COUNT(*) AS total,
-    COUNT(CASE WHEN tipo='assistencia' AND situacao='Aberto' THEN 1 END) AS chamados,
-    COUNT(CASE WHEN tipo='erros' AND situacao='Aberto' THEN 1 END) AS erros
-    FROM registros WHERE cliente=?", [$id])->fetch();
-$recentes = consulta('SELECT id,tipo,descricao,situacao,criado FROM registros
-    WHERE cliente=? ORDER BY id DESC LIMIT 5', [$id])->fetchAll();
 ?>
 <div class="boas-vindas">
   <div><p>Atendimento Linche TI</p><h2>Olá, <?=h(explode(' ',trim($cliente['nome']))[0])?>.</h2>

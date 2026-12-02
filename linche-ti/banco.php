@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__.'/configuracao.php';
+
 function abrirBanco(): PDO {
     $opcoes = [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_EMULATE_PREPARES => false];
     $url = getenv('DATABASE_URL');
@@ -44,7 +46,11 @@ function abrirBanco(): PDO {
       $host = '127.0.0.1';
       $porta = '3306';
       $banco = 'linche_portal';
-      $cfg = json_decode(file_get_contents(getenv('LINCHE_CONFIG') ?: getenv('LOCALAPPDATA').'/LincheTI/banco.json'), true, 512, JSON_THROW_ON_ERROR);
+      $arquivo = caminhoConfiguracao();
+      if (!is_file($arquivo) || ($json = file_get_contents($arquivo)) === false) {
+        throw new RuntimeException('Configuração do banco indisponível.');
+      }
+      $cfg = json_decode($json, true, 512, JSON_THROW_ON_ERROR);
       $usuario = $cfg['usuario'];
       $senhaBanco = $cfg['senha'];
     }

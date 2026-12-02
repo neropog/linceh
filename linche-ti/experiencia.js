@@ -34,7 +34,10 @@ if (palco) {
   selecionar(0);
 }
 
-const enderecoPortal = location.protocol === "file:" ? "http://127.0.0.1:43829/portal.php" : "portal.php";
+const origemPortal = location.hostname === "linceh.onrender.com"
+  ? "https://linceh-portal.onrender.com/"
+  : location.protocol === "file:" ? "http://127.0.0.1:43829/" : "";
+const enderecoPortal = origemPortal + "portal.php";
 const acesso = document.querySelector("[data-portal]");
 if (acesso) acesso.href = enderecoPortal;
 
@@ -50,13 +53,21 @@ chat.innerHTML = `<header><div><small>Atendimento virtual</small><h2 id="titulo-
 <div class="sugestoes" aria-label="Perguntas sugeridas"><button type="button">Abrir um chamado</button><button type="button">Consultar meu plano</button><button type="button">Ver monitoramento</button><button type="button">Últimas notícias</button></div>
 <form><label for="pergunta-chat">Sua pergunta</label><div class="chat-compor"><input id="pergunta-chat" required maxlength="400" autocomplete="off" placeholder="Ex.: como recupero um arquivo?"><button aria-label="Enviar pergunta">Enviar</button></div></form>`;
 document.body.append(abrirChat,chat);
-abrirChat.addEventListener("click", () => { chat.showModal(); chat.querySelector(".sugestoes button").focus(); });
+const formularioChat = chat.querySelector("form");
+const entradaChat = formularioChat.querySelector("input");
+const sugestoes = chat.querySelectorAll(".sugestoes button");
+const log = chat.querySelector(".chat-log");
+
+abrirChat.addEventListener("click", () => {
+  chat.showModal();
+  sugestoes[0].focus();
+});
 chat.querySelector("header button").addEventListener("click", () => chat.close());
 chat.addEventListener("close", () => abrirChat.focus());
-for (const botao of chat.querySelectorAll(".sugestoes button")) {
+for (const botao of sugestoes) {
   botao.addEventListener("click", () => {
-    chat.querySelector("input").value = botao.textContent;
-    chat.querySelector("form").requestSubmit();
+    entradaChat.value = botao.textContent;
+    formularioChat.requestSubmit();
   });
 }
 const assuntos = [
@@ -69,7 +80,13 @@ const assuntos = [
   [/senha|login|cadastro|registr/, "Abra a área do cliente e escolha Criar minha conta. Depois, use o e-mail e a senha do cadastro para entrar.", "monitoramento"],
   [/chamado|suporte|ajuda|atendimento|assistencia|humano/, "Abra Assistência, descreva o problema e salve o chamado. Ele fica no histórico local da conta. Para falar com a empresa, use o contato da landing page.", "assistencia"]
 ];
-const log = chat.querySelector(".chat-log");
+const rotulosAbas = {
+  assistencia: "Ir para assistência",
+  planos: "Ver meus planos",
+  erros: "Ver relatório de erros",
+  monitoramento: "Acessar painel",
+  noticias: "Ler notícias"
+};
 const guiaIBM = "https://www.ibm.com/br-pt/think/topics/it-management";
 let resultados = [];
 let posicaoNoticia = 0;
@@ -95,7 +112,7 @@ function mostrarNoticia(bloco) {
 }
 
 async function buscarNoticias(pergunta) {
-  const resposta = await fetch("noticias-api.php", {signal: AbortSignal.timeout(15000)});
+  const resposta = await fetch(origemPortal + "noticias-api.php", {signal: AbortSignal.timeout(15000)});
   if (!resposta.ok) throw new Error("Edição indisponível");
   const edicao = await resposta.json();
   const grupos = [
@@ -111,17 +128,17 @@ async function buscarNoticias(pergunta) {
     const area = normalizar(materia.area);
     const texto = normalizar([materia.titulo,materia.area,materia.fonte,materia.contexto].join(" "));
     const pontos = termos.filter(t => texto.includes(t)).length + 3 * temas.filter(t => area.includes(t)).length;
-    return {materia, pontos};
+    const dataOrdenavel = materia.data.split("/").reverse().join("");
+    return {materia, pontos, dataOrdenavel};
   });
   return linhas.filter(linha => !termos.length || linha.pontos > 0)
-    .sort((a,b) => b.pontos - a.pontos || b.materia.data.split("/").reverse().join("").localeCompare(a.materia.data.split("/").reverse().join("")))
+    .sort((a, b) => b.pontos - a.pontos || b.dataOrdenavel.localeCompare(a.dataOrdenavel))
     .map(linha => linha.materia);
 }
 
-chat.querySelector("form").addEventListener("submit", async evento => {
+formularioChat.addEventListener("submit", async evento => {
   evento.preventDefault();
-  const input = chat.querySelector("input");
-  const pergunta = input.value.trim();
+  const pergunta = entradaChat.value.trim();
   if (!pergunta || buscando) return;
   const msg = document.createElement("p");
   msg.textContent = "Você · " + pergunta;
@@ -129,7 +146,7 @@ chat.querySelector("form").addEventListener("submit", async evento => {
   const resposta = document.createElement("p");
   const normal = normalizar(pergunta);
   log.append(msg, resposta);
-  input.value = "";
+  entradaChat.value = "";
   const proxima = conversandoSobreNoticias && /^(outra|mais|proxim[ao]|seguinte)\b/.test(normal);
   const detalhes = conversandoSobreNoticias && /^(fonte|qual a fonte|resum|explique|detalh|por que)/.test(normal);
   const novaBusca = /noticia|novidade|manchete|materia|o que aconteceu/.test(normal) ||
@@ -167,15 +184,15 @@ chat.querySelector("form").addEventListener("submit", async evento => {
     anexarLink(resposta, guiaIBM, "Consultar o guia de gerenciamento de TI da IBM");
   } else {
     conversandoSobreNoticias = false;
-  const item = assuntos.find(([padrao]) => padrao.test(normal));
-  resposta.textContent = item ? item[1] + " " : "Minha base local cobre os serviços da Linche. Você pode perguntar, por exemplo, como abrir um chamado ou consultar o monitoramento.";
-  if (item) {
-    const link = document.createElement("a");
-    link.href = enderecoPortal + "?aba=" + item[2];
-    link.textContent = { assistencia: "Ir para assistência", planos: "Ver meus planos", erros: "Ver relatório de erros", monitoramento: "Acessar painel", noticias: "Ler notícias" }[item[2]];
-    resposta.append(link);
-  }
+    const item = assuntos.find(([padrao]) => padrao.test(normal));
+    if (item) {
+      const [, texto, aba] = item;
+      resposta.textContent = texto + " ";
+      anexarLink(resposta, enderecoPortal + "?aba=" + aba, rotulosAbas[aba]);
+    } else {
+      resposta.textContent = "Minha base local cobre os serviços da Linche. Você pode perguntar, por exemplo, como abrir um chamado ou consultar o monitoramento.";
+    }
   }
   log.scrollTop = log.scrollHeight;
-  if (chat.open && chat.contains(document.activeElement)) input.focus();
+  if (chat.open && chat.contains(document.activeElement)) entradaChat.focus();
 });

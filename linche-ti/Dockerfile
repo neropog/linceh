@@ -14,12 +14,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends libpq-dev \
 
 WORKDIR /var/www/html
 COPY index.html *.css *.js noticias.json portal.php noticias-api.php ./
-COPY banco.php edicao.php importador.php visao-geral.php leitura-noticias.php ./
+COPY acoes-portal.php banco.php configuracao.php edicao.php importador.php rss.php visao-geral.php leitura-noticias.php ./
 COPY banco-postgres.sql inicializar-postgres.php /opt/linche-ti/
 COPY imagens/ ./imagens/
 COPY fontes/ ./fontes/
 
-RUN printf '%s\n' '<FilesMatch "^(banco|edicao|importador|visao-geral|leitura-noticias)\.php$">' 'Require all denied' '</FilesMatch>' \
+RUN printf '%s\n' '<FilesMatch "^(acoes-portal|banco|configuracao|edicao|importador|rss|visao-geral|leitura-noticias)\.php$">' 'Require all denied' '</FilesMatch>' \
     > /etc/apache2/conf-available/linche-ti.conf \
     && a2enconf linche-ti
 
