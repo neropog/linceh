@@ -12,7 +12,7 @@ if (!isset($cliente) || !$cliente) { http_response_code(404); exit; }
   <a href="?aba=planos"><span>Plano da conta</span><b><?=h($cliente['plano'])?></b></a>
 </div>
 <section class="atividade">
-  <header><h2>Últimas solicitações</h2><button type="button" onclick="window.print()">Imprimir resumo</button></header>
+  <header><h2>Últimas solicitações</h2><button type="button" data-imprimir-resumo>Imprimir resumo</button></header>
   <?php if (!$recentes): ?><p>Os chamados e erros que você registrar aparecerão aqui com número, data e situação.</p>
   <?php else: ?><ul><?php foreach ($recentes as $r): ?>
     <li><a href="?aba=<?=h($r['tipo'])?>#registro-<?=h($r['id'])?>">

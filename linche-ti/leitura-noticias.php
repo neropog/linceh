@@ -3,7 +3,6 @@ if (empty($cliente)) { http_response_code(404); exit; }
 require_once __DIR__.'/edicao.php';
 $materias = edicaoNoticias()['materias'];
 ?>
-<script src="atualizar-leitura.js" defer></script>
 <div class="leitura">
 <p>Esta edição reúne <?=count($materias)?> publicações, da mais recente à mais antiga. Cada seção traz uma breve apresentação da matéria e a referência para leitura integral.</p>
 <details class="sumario" id="sumario"><summary>Índice da edição (<?=count($materias)?>)</summary>

@@ -90,15 +90,13 @@ try {
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Área do cliente | Linche TI</title>
   <link rel="icon" href="imagens/favicon-linche.jpg">
-  <script src="aparencia.js"></script>
+  <script src="script.js?v=unificado"></script>
   <link rel="stylesheet" href="aparencia.css?v=crt">
   <link rel="stylesheet" href="portal.css?v=3">
   <link rel="stylesheet" href="experiencia.css?v=2">
-  <script src="experiencia.js?v=2" defer></script>
   <link rel="stylesheet" href="acessibilidade.css?v=2">
-  <script src="acessibilidade.js?v=2" defer></script>
 </head>
-<body class="portal">
+<body class="portal" data-assistente>
   <a class="atalho-conteudo" href="#conteudo">Pular para o conteúdo</a>
   <header class="topo">
     <a href="index.html" class="assinatura" data-site-publico>Linche <span class="marca-ti">TI</span></a>

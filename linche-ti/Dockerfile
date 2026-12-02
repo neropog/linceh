@@ -13,7 +13,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends libpq-dev \
     && php -r 'foreach (["pdo_mysql","pdo_pgsql","curl","mbstring","SimpleXML"] as $ext) { if (!extension_loaded($ext)) { fwrite(STDERR, "Missing PHP extension: $ext\n"); exit(1); } }'
 
 WORKDIR /var/www/html
-COPY index.html guia.html guia-servicos.txt visita-tecnica.mp4 visita-tecnica.webm visita-tecnica.vtt *.css *.js noticias.json portal.php noticias-api.php contato.php ./
+COPY index.html guia.html guia-servicos.txt visita-tecnica.mp4 visita-tecnica.webm visita-tecnica.vtt *.css script.js noticias.json portal.php noticias-api.php contato.php ./
 COPY acoes-portal.php banco.php configuracao.php edicao.php importador.php rss.php visao-geral.php leitura-noticias.php ./
 COPY banco-postgres.sql inicializar-postgres.php /opt/linche-ti/
 COPY imagens/ ./imagens/
