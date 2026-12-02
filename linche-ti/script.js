@@ -164,24 +164,27 @@ document.querySelector("#aceitar-cookies").addEventListener("click", () => {
 });
 
 const form = document.querySelector("#form-contato");
-form.hidden = false;
-form.addEventListener("submit", (evento) => {
-  evento.preventDefault();
-  const dados = new FormData(form);
-  const data = dados.get("data");
-  const dataFormatada = data ? data.split("-").reverse().join("/") : "A combinar";
-  const assunto = encodeURIComponent("Conversa sobre serviços de TI");
-  const mensagem = encodeURIComponent([
-    "Olá, equipe Linche TI!",
-    "",
-    dados.get("mensagem").trim(),
-    "",
-    `Nome: ${dados.get("nome").trim()}`,
-    `E-mail: ${dados.get("email")}`,
-    `Data preferida: ${dataFormatada}`
-  ].join("\r\n"));
+if (location.hostname === "linceh.onrender.com") {
+  form.action = "https://linceh-portal.onrender.com/contato.php";
+} else if (location.protocol === "file:") {
+  form.action = "http://127.0.0.1:43829/contato.php";
+}
+const telefone = form.elements.telefone;
+function atualizarObrigatoriedadeTelefone() {
+  telefone.required = form.elements.canal.value === "telefone";
+}
+form.addEventListener("change", atualizarObrigatoriedadeTelefone);
+atualizarObrigatoriedadeTelefone();
 
-  window.location.href = `mailto:contato@lincheti.com.br?subject=${assunto}&body=${mensagem}`;
+const submenu = document.querySelector(".submenu");
+submenu.addEventListener("click", evento => {
+  if (evento.target.closest("a")) submenu.open = false;
+});
+document.addEventListener("keydown", evento => {
+  if (evento.key === "Escape" && submenu.open && submenu.contains(document.activeElement)) {
+    submenu.open = false;
+    submenu.querySelector("summary").focus();
+  }
 });
 
 // O CSS controla a abertura pelo :target. Aqui cuidamos do teclado e do foco.
