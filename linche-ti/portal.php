@@ -92,7 +92,7 @@ try {
   <link rel="icon" href="imagens/favicon-linche.jpg">
   <script src="aparencia.js"></script>
   <link rel="stylesheet" href="aparencia.css">
-  <link rel="stylesheet" href="portal.css?v=2">
+  <link rel="stylesheet" href="portal.css?v=3">
   <link rel="stylesheet" href="experiencia.css?v=2">
   <script src="experiencia.js?v=2" defer></script>
   <link rel="stylesheet" href="acessibilidade.css?v=2">
