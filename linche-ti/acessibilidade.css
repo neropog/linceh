@@ -1,15 +1,15 @@
 .abrir-acessibilidade,.portal .abrir-acessibilidade{font:inherit;color:inherit;background:transparent;border:0;text-decoration:underline;text-underline-offset:.25em;cursor:pointer;padding:.4rem .15rem}
-.atalho-conteudo{position:fixed;top:.25rem;left:.25rem;z-index:30;padding:.7rem;background:#fff7e6;color:#352419;transform:translateY(-160%)}
+.atalho-conteudo{position:fixed;top:.25rem;left:.25rem;z-index:30;padding:.7rem;background:var(--papel);color:var(--tinta);transform:translateY(-160%)}
 .atalho-conteudo:focus{transform:none}
-.painel-acessibilidade{box-sizing:border-box;width:min(29rem,94vw);max-height:90dvh;overflow:auto;padding:1.3rem;border:1px solid light-dark(#8d735d,var(--borda-escura));background:light-dark(#fff9ec,var(--papel-escuro));color:light-dark(#33261d,var(--texto-escuro));font:1rem/1.5 Manrope,system-ui,sans-serif}
-.painel-acessibilidade::backdrop{background:#201811aa}
+.painel-acessibilidade{box-sizing:border-box;width:min(29rem,94vw);max-height:90dvh;overflow:auto;padding:1.3rem;border:1px solid var(--borda-campo);background:var(--papel);color:var(--tinta);font:1rem/1.5 Manrope,system-ui,sans-serif}
+.painel-acessibilidade::backdrop{background:#111321aa}
 .painel-acessibilidade h2{font-size:1.65rem;margin:.1rem 0 .8rem}
-.painel-acessibilidade fieldset{display:grid;gap:.65rem;min-width:0;margin:0 0 1rem;padding:.8rem;border:1px solid #a6937d}
+.painel-acessibilidade fieldset{display:grid;gap:.65rem;min-width:0;margin:0 0 1rem;padding:.8rem;border:1px solid var(--linha)}
 .painel-acessibilidade legend{font-weight:750;padding:0 .3rem}
 .painel-acessibilidade label{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;min-height:2rem}
-.painel-acessibilidade input[type=checkbox]{width:1.15rem;height:1.15rem;accent-color:light-dark(#883714,var(--destaque-escuro))}
+.painel-acessibilidade input[type=checkbox]{width:1.15rem;height:1.15rem;accent-color:var(--laranja)}
 .painel-acessibilidade select,.painel-acessibilidade button{font:inherit;padding:.45rem .65rem}
-.painel-acessibilidade button{background:light-dark(#893916,var(--destaque-escuro));color:light-dark(white,#19120e);border:1px solid currentColor;cursor:pointer}
+.painel-acessibilidade button{background:var(--acao);color:var(--acao-tinta);border:1px solid currentColor;cursor:pointer}
 .painel-acessibilidade button:disabled{opacity:.65;cursor:default}
 .painel-acessibilidade p{margin:0}.painel-acessibilidade [role=status]:empty{display:none}
 .monocromatico,.monocromatico dialog{filter:grayscale(1)}

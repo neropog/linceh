@@ -91,10 +91,10 @@ try {
   <title>Área do cliente | Linche TI</title>
   <link rel="icon" href="imagens/favicon-linche.jpg">
   <script src="script.js?v=unificado"></script>
-  <link rel="stylesheet" href="aparencia.css?v=crt">
-  <link rel="stylesheet" href="portal.css?v=3">
-  <link rel="stylesheet" href="experiencia.css?v=2">
-  <link rel="stylesheet" href="acessibilidade.css?v=2">
+  <link rel="stylesheet" href="aparencia.css?v=paleta">
+  <link rel="stylesheet" href="portal.css?v=paleta">
+  <link rel="stylesheet" href="experiencia.css?v=paleta">
+  <link rel="stylesheet" href="acessibilidade.css?v=paleta">
 </head>
 <body class="portal" data-assistente>
   <a class="atalho-conteudo" href="#conteudo">Pular para o conteúdo</a>

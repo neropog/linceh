@@ -7,13 +7,13 @@
 .guia ol { padding-inline-start: 1.5rem; }
 .guia dt { font-weight: 800; }
 .guia dd { margin: 0 0 .6rem; }
-.guia video { display: block; width: min(100%, 800px); height: auto; margin-block: 1rem; background: #191513; }
+.guia video { display: block; width: min(100%, 800px); height: auto; margin-block: 1rem; background: var(--painel-profundo); }
 .guia summary { cursor: pointer; }
 .guia-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1rem; }
 .comparacao { width: 100%; max-width: 58rem; border-collapse: collapse; text-align: left; }
 .comparacao caption { text-align: left; margin-block: 0 .55rem; }
 .comparacao :is(th, td) { border: 1px solid var(--borda-campo); padding: .6rem; overflow-wrap: anywhere; }
-.comparacao thead { background: var(--escuro); color: #fff8f2; }
+.comparacao thead { background: var(--escuro); color: var(--tinta-em-painel); }
 @media (max-width: 920px) {
   .guia-navegacao { padding-block: .5rem; }
 }
