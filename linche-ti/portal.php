@@ -17,27 +17,9 @@ function ir($aba) { header('Location: portal.php?aba='.rawurlencode($aba), true,
 $_SESSION['token'] ??= bin2hex(random_bytes(32));
 function token() { echo '<input type="hidden" name="token" value="'.h($_SESSION['token']).'">'; }
 try {
-  $opcoes = [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_EMULATE_PREPARES => false];
-  $host = getenv('DB_HOST');
-  if ($host !== false && $host !== '') {
-    $porta = getenv('DB_PORT') ?: '3306';
-    $banco = getenv('DB_NAME') ?: 'linche_portal';
-    $usuario = getenv('DB_USER');
-    $senhaBanco = getenv('DB_PASSWORD');
-    if ($usuario === false || $senhaBanco === false) {
-      throw new RuntimeException('Configuração do banco incompleta.');
-    }
-    $opcoes[PDO::MYSQL_ATTR_SSL_CA] = getenv('DB_SSL_CA') ?: '/etc/ssl/certs/ca-certificates.crt';
-    $opcoes[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = true;
-  } else {
-    $host = '127.0.0.1';
-    $porta = '3306';
-    $banco = 'linche_portal';
-    $cfg = json_decode(file_get_contents(getenv('LINCHE_CONFIG') ?: getenv('LOCALAPPDATA').'/LincheTI/banco.json'), true, 512, JSON_THROW_ON_ERROR);
-    $usuario = $cfg['usuario'];
-    $senhaBanco = $cfg['senha'];
-  }
-  $db = new PDO("mysql:host=$host;port=$porta;dbname=$banco;charset=utf8mb4", $usuario, $senhaBanco, $opcoes);
+  require_once __DIR__.'/banco.php';
+  $db = abrirBanco();
+  $usaPostgres = $db->getAttribute(PDO::ATTR_DRIVER_NAME) === 'pgsql';
   function consulta($sql,$params=[]) { global $db; $q=$db->prepare($sql); $q->execute($params); return $q; }
   $id = $_SESSION['cliente'] ?? 0;
   if ($_SERVER['REQUEST_METHOD']==='POST') {
@@ -50,11 +32,19 @@ try {
       if ($acao==='cadastro') {
         $nome=campo('nome');
         if (!$nome || mb_strlen($nome)>80 || mb_strlen($senha)<10) throw new DomainException('Informe seu nome e uma senha com pelo menos 10 caracteres.');
-        try { consulta('INSERT INTO clientes(nome,email,senha) VALUES(?,?,?)',[$nome,$email,password_hash($senha,PASSWORD_DEFAULT)]); }
-        catch(PDOException $e) { if ($e->getCode()==='23000') throw new DomainException('Este endereço já tem cadastro. Use a opção Entrar.'); throw $e; }
-        $id=(int)$db->lastInsertId();
+        $inserir = 'INSERT INTO clientes(nome,email,senha) VALUES(?,?,?)';
+        try {
+          $registro = consulta($usaPostgres ? $inserir.' RETURNING id' : $inserir, [$nome,$email,password_hash($senha,PASSWORD_DEFAULT)]);
+          $id = (int)($usaPostgres ? $registro->fetchColumn() : $db->lastInsertId());
+        } catch (PDOException $e) {
+          if (in_array($e->getCode(), ['23000', '23505'], true)) {
+            throw new DomainException('Este endereço já tem cadastro. Use a opção Entrar.');
+          }
+          throw $e;
+        }
       } else {
-        $conta=consulta('SELECT id,senha FROM clientes WHERE email=?',[$email])->fetch();
+        $filtroEmail = $usaPostgres ? 'LOWER(email)=LOWER(?)' : 'email=?';
+        $conta=consulta('SELECT id,senha FROM clientes WHERE '.$filtroEmail,[$email])->fetch();
         if (!$conta || !password_verify($senha,$conta['senha'])) throw new DomainException('E-mail ou senha incorretos.');
         $id=$conta['id'];
       }
@@ -70,7 +60,9 @@ try {
         if (!$descricao || mb_strlen($descricao)>1500) throw new DomainException('Descreva a ocorrência em até 1.500 caracteres.');
         consulta('INSERT INTO registros(cliente,tipo,descricao) VALUES(?,?,?)',[$id,$aba,$descricao]);
       } elseif ($acao==='encerrar') {
-        consulta("UPDATE registros SET situacao='Encerrado' WHERE id=? AND cliente=? AND tipo=?",[campo('registro'),$id,$aba]);
+        $registro = filter_var(campo('registro'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+        if ($registro === false) throw new DomainException('Chamado inválido.');
+        consulta("UPDATE registros SET situacao='Encerrado' WHERE id=? AND cliente=? AND tipo=?",[$registro,$id,$aba]);
       }
       ir($aba);
     }
