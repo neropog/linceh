@@ -1,0 +1,74 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("fontes/bricolage.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --fundo-escuro: #0b0b0b;
+  --papel-escuro: #151515;
+  --relevo-escuro: #202020;
+  --texto-escuro: #fdfaf7;
+  --suave-escuro: #e2dcd7;
+  --borda-escura: #57524e;
+  --destaque-escuro: #ffc3a2;
+}
+
+:root[data-tema="claro"] { color-scheme: light; }
+:root[data-tema="escuro"] { color-scheme: dark; }
+[hidden] { display: none !important; }
+
+.marca, .assinatura {
+  font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
+  font-weight: 760;
+  letter-spacing: -.035em;
+}
+
+.marca-ti { color: light-dark(#a54219, var(--destaque-escuro)); }
+.control.tema {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: .25rem .5rem;
+  border: 1px solid light-dark(#d8cbb3, var(--borda-escura));
+  background: light-dark(#fffaf0, var(--papel-escuro));
+  color: inherit;
+  font: inherit;
+  font-size: 1.28rem;
+  cursor: pointer;
+}
+.tema-sol, .tema[aria-pressed="true"] .tema-lua { display: none; }
+.tema[aria-pressed="true"] .tema-sol { display: inline; }
+
+/* Linhas estáticas, com intensidade baixa e sem interferência no foco. */
+body::after {
+  --onda: light-dark(#8a523013, #ffd5b315);
+  --onda-suave: light-dark(#8a523009, #ffd5b30b);
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 57% 42% at 116% -4%,
+      transparent 69%, var(--onda) 69.8%, transparent 71%,
+      transparent 77%, var(--onda-suave) 78.3%, transparent 80%,
+      transparent 88%, var(--onda) 89%, transparent 91%,
+      transparent 97%, var(--onda-suave) 99%, transparent 102%),
+    radial-gradient(ellipse 80% 55% at -31% 61%,
+      transparent 63%, var(--onda-suave) 64%, transparent 66%,
+      transparent 72%, var(--onda) 73%, transparent 75%,
+      transparent 83%, var(--onda-suave) 84%, transparent 86%,
+      transparent 94%, var(--onda) 95%, transparent 97%),
+    radial-gradient(ellipse 72% 48% at 123% 123%,
+      transparent 64%, var(--onda) 65%, transparent 67%,
+      transparent 74%, var(--onda-suave) 75%, transparent 77%,
+      transparent 86%, var(--onda) 87%, transparent 89%);
+}
+
+@media (forced-colors: active), print {
+  body::after { display: none; }
+}

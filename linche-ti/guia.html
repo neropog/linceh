@@ -6,10 +6,12 @@
   <meta name="description" content="Compare os serviços da Linche TI e veja como preparar uma solicitação de suporte.">
   <title>Guia de serviços | Linche TI</title>
   <link rel="icon" href="imagens/favicon-linche.jpg" type="image/jpeg">
-  <link rel="stylesheet" href="style.css">
+  <script src="aparencia.js"></script>
+  <link rel="stylesheet" href="aparencia.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <link rel="stylesheet" href="guia.css">
-  <link rel="stylesheet" href="acessibilidade.css">
-  <script src="acessibilidade.js" defer></script>
+  <link rel="stylesheet" href="acessibilidade.css?v=2">
+  <script src="acessibilidade.js?v=2" defer></script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -17,13 +19,19 @@
   <!-- Navegação do guia -->
   <header class="cabecalho">
     <div class="container navegacao guia-navegacao">
-      <a class="marca" href="index.html"><img class="simbolo" src="imagens/simbolo-linche.png" alt="" width="36" height="36">Linche TI</a>
+      <a class="marca" href="index.html"><img class="simbolo" src="imagens/simbolo-linche.png" alt="" width="36" height="36"><span>Linche <span class="marca-ti">TI</span></span></a>
       <nav aria-label="Navegação do guia">
         <a href="index.html">Início</a>
         <a href="#comparar">Comparar serviços</a>
         <a href="#video">Vídeo</a>
       </nav>
-      <button type="button" class="abrir-acessibilidade" aria-haspopup="dialog" hidden>Acessibilidade</button>
+      <div class="navegacao-acoes">
+        <button type="button" class="abrir-acessibilidade" aria-haspopup="dialog" hidden>Acessibilidade</button>
+        <button class="control tema" id="alternar-tema" type="button" aria-label="Modo escuro" aria-pressed="false" title="Modo escuro" hidden>
+          <span class="tema-lua" aria-hidden="true">☾</span>
+          <span class="tema-sol" aria-hidden="true">☼</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -52,21 +60,20 @@
 
     <section id="video" aria-labelledby="titulo-video">
       <h2 id="titulo-video">Do atendimento à infraestrutura</h2>
-      <p>Vídeo ilustrativo de 12 segundos com legendas descritivas e sem áudio.</p>
+      <p>Vídeo de 12 segundos com legendas descritivas e sem áudio.</p>
       <video controls playsinline preload="metadata" width="800" height="450" poster="imagens/corredor-servidores.jpg" aria-labelledby="titulo-video">
         <source src="visita-tecnica.mp4" type="video/mp4">
         <source src="visita-tecnica.webm" type="video/webm">
         <track src="visita-tecnica.vtt" kind="captions" srclang="pt-BR" label="Português" default>
-        <a href="visita-tecnica.webm">Abrir o vídeo ilustrativo</a>
+        <a href="visita-tecnica.webm">Abrir o vídeo</a>
       </video>
       <details>
-        <summary>Descrição do vídeo e créditos</summary>
+        <summary>Descrição do vídeo</summary>
         <ol>
           <li>Uma pessoa técnica manuseia os cabos de um rack.</li>
           <li>Um corredor de servidores mostra o ambiente de infraestrutura.</li>
           <li>Uma vista aproximada mostra conexões de rede em uso.</li>
         </ol>
-        <p>Montagem com fotografias ilustrativas do Pexels. Os locais e as pessoas são ilustrativos.</p>
       </details>
     </section>
 
@@ -92,7 +99,6 @@
 
   <footer class="rodape">
     <div class="container rodape-base">
-      <span>Linche TI · Projeto acadêmico de redesign</span>
       <a href="index.html">Voltar à página inicial</a>
     </div>
   </footer>

@@ -5,30 +5,22 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: "Bricolage Grotesque";
-  src: url("fontes/bricolage.woff2") format("woff2");
-  font-weight: 200 800;
-  font-display: swap;
-}
-
 :root {
-  color-scheme: light dark;
   /* Cada token usa a primeira cor no tema claro e a segunda no escuro. */
-  --fundo: light-dark(#fbf5e6, #161413);
-  --papel: light-dark(#fffaf0, #201d1b);
-  --tinta: light-dark(#241c18, #f8ebe3);
-  --suave: light-dark(#5e524b, #c6b5aa);
-  --linha: light-dark(#d8cbb3, #423733);
-  --laranja: light-dark(#a54219, #ffa88a);
+  --fundo: light-dark(#fbf5e6, var(--fundo-escuro));
+  --papel: light-dark(#fffaf0, var(--papel-escuro));
+  --tinta: light-dark(#241c18, var(--texto-escuro));
+  --suave: light-dark(#5e524b, var(--suave-escuro));
+  --linha: light-dark(#d8cbb3, var(--borda-escura));
+  --laranja: light-dark(#a54219, var(--destaque-escuro));
   --laranja-escuro: light-dark(#842712, #ffd0bf);
-  --acao: light-dark(#a54219, #f59978);
-  --acao-hover: light-dark(#842712, #ffb59a);
+  --acao: light-dark(#a54219, var(--destaque-escuro));
+  --acao-hover: light-dark(#842712, #ffdcc9);
   --acao-tinta: light-dark(#fff, #241712);
-  --faixa: light-dark(#f2e9d6, #1b1816);
-  --relevo: light-dark(#f4e9e0, #372923);
-  --campo: light-dark(#fff, #181514);
-  --borda-campo: light-dark(#bcb0a7, #78635a);
+  --faixa: light-dark(#f2e9d6, #131313);
+  --relevo: light-dark(#f4e9e0, var(--relevo-escuro));
+  --campo: light-dark(#fff, #0e0e0e);
+  --borda-campo: light-dark(#bcb0a7, #77716d);
   --terracota: #df7849;
   --escuro: #251a16;
   --raio: 2px;
@@ -37,11 +29,7 @@
     linear-gradient(currentColor 1px, transparent 1px);
 }
 
-:root[data-tema="claro"] { color-scheme: light; }
-:root[data-tema="escuro"] { color-scheme: dark; }
-
 *, *::before, *::after { box-sizing: border-box; }
-[hidden] { display: none !important; }
 body {
   margin: 0;
   background: var(--fundo);
@@ -78,8 +66,7 @@ section { scroll-margin-top: 1.25rem; }
 .navegacao nav a::after { position: absolute; inset: auto 0 -.25rem; height: 2px; background: var(--laranja); transform: scaleX(0); transform-origin: left; transition: transform .22s ease; content: ""; }
 .navegacao nav a:hover::after, .navegacao nav a:focus-visible::after { transform: scaleX(1); }
 .navegacao-acoes { display: flex; align-items: center; gap: .5rem; }
-.marca { display: inline-flex; align-items: center; gap: .55rem; color: inherit; text-decoration: none; font-family: var(--display); font-size: 1.55rem; font-weight: 800; letter-spacing: -.06em; white-space: nowrap; }
-.marca-ti { color: var(--laranja); }
+.marca { display: inline-flex; align-items: center; gap: .55rem; color: inherit; text-decoration: none; font-size: 1.55rem; white-space: nowrap; }
 .marca-icone { display: inline-flex; width: 1.85rem; height: 1.85rem; align-items: flex-end; justify-content: center; gap: 2px; padding: .43rem; border-radius: .35rem; background: #a54219; }
 .marca-icone i { display: block; width: 3px; height: 46%; background: #fff4ea; border-radius: 1px; }
 .marca-icone i:nth-child(2) { height: 73%; }
@@ -129,8 +116,6 @@ section { scroll-margin-top: 1.25rem; }
 .control:hover { color: inherit; background: #91807536; }
 .control.tema { border: 1px solid var(--linha); background: var(--papel); color: var(--tinta); }
 .control.tema:hover { background: var(--relevo); }
-.tema-sol, .tema[aria-pressed="true"] .tema-lua { display: none; }
-.tema[aria-pressed="true"] .tema-sol { display: inline; }
 .resumo { display: grid; grid-template-columns: repeat(3, 1fr); padding-block: .5rem; border-bottom: 1px solid var(--linha); }
 .resumo p { display: grid; gap: .1rem; padding: .9rem 1.4rem; }
 .resumo p + p { border-left: 1px solid var(--linha); }
@@ -230,7 +215,7 @@ address { display: grid; justify-items: start; gap: .35rem; font-style: normal; 
 #form-contato h3 { margin-bottom: .45rem; }
 #form-contato label { margin-top: .3rem; font-size: .875rem; font-weight: 800; }
 #form-contato label span, .form-nota { color: var(--suave); font-weight: 500; }
-#form-contato input:not([type="radio"], [type="checkbox"]), #form-contato textarea, #form-contato select { width: 100%; min-width: 0; min-height: 2.65rem; padding: .4rem .65rem; border: 1px solid var(--borda-campo); border-radius: 2px; background: var(--campo); color: var(--tinta); }
+#form-contato input:not([type="radio"]), #form-contato textarea, #form-contato select { width: 100%; min-width: 0; min-height: 2.65rem; padding: .4rem .65rem; border: 1px solid var(--borda-campo); border-radius: 2px; background: var(--campo); color: var(--tinta); }
 #form-contato fieldset { min-width: 0; margin: .2rem 0; border: 1px solid var(--borda-campo); padding: .35rem .65rem; }
 #form-contato fieldset label { display: block; }
 #form-contato legend { font-size: .875rem; font-weight: 800; }

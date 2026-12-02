@@ -1,11 +1,11 @@
 /* Cores de navegação comuns ao portal e à apresentação dos serviços. */
-.barra,.rodape{background:#29201a}.contato{background:#392a21}
+.barra,.rodape{background:light-dark(#29201a,#101010)}.contato{background:light-dark(#392a21,#121212)}
 .palco-nav{display:flex;flex-wrap:wrap;gap:1px;padding:0;margin:0 0 1px}
-.palco-nav button{min-height:44px;flex:1 1 9rem;border:0;background:#483228;color:#fff2dc;padding:.65rem;font:inherit;cursor:pointer}
+.palco-nav button{min-height:44px;flex:1 1 9rem;border:0;background:light-dark(#483228,#252525);color:#fff2dc;padding:.65rem;font:inherit;cursor:pointer}
 .palco-nav button[aria-pressed="true"]{background:#ffae79;color:#241712;font-weight:800}
-.servicos-grid.apresentacao{display:block;background:#32241c;color:#fff}
+.servicos-grid.apresentacao{display:block;background:light-dark(#32241c,#191919);color:#fff}
 .apresentacao .card{display:grid;grid-template-columns:1fr .68fr;align-items:center;min-height:19rem;padding:clamp(1.4rem,5vw,4rem);border:0;gap:2rem}
-.apresentacao .card-grafico{grid-column:2;grid-row:1;height:100%;min-height:9rem;background:radial-gradient(ellipse at center,#785339,#32241c 74%);border:none}
+.apresentacao .card-grafico{grid-column:2;grid-row:1;height:100%;min-height:9rem;background:radial-gradient(ellipse at center,light-dark(#785339,#494039),light-dark(#32241c,#191919) 74%);border:none}
 .apresentacao .card-grafico span{scale:2}
 .apresentacao .card-texto{grid-column:1;grid-row:1;gap:1rem}
 .apresentacao h3{font-size:clamp(2rem,4vw,3.8rem)}.apresentacao .card-texto p{color:#eee1cb;font-size:1rem}.apresentacao .link-texto{color:#ffb599}
@@ -17,51 +17,25 @@
 .chat-abrir{position:fixed;bottom:1rem;left:1rem;z-index:3;box-shadow:0 4px 14px #0004}
 .chat-caixa{background:#33251e;color:#f5f7f8;border:1px solid #806752;width:min(28rem,92vw);max-height:90dvh;padding:1rem;font:1rem/1.5 Manrope,system-ui,sans-serif;box-sizing:border-box}
 .chat-caixa::backdrop{background:#071019bb}.chat-caixa h2{font-size:1.4rem;color:white;margin:0}.chat-caixa header{display:flex;align-items:center;justify-content:space-between}
-.chat-caixa form{display:grid;gap:.55rem}.chat-caixa input{width:100%;box-sizing:border-box;padding:.6rem;font:inherit;background:white;color:#181818;border:1px solid #80909b}.chat-caixa a{color:#ffceac}
+.chat-caixa form{display:grid;gap:.55rem}.chat-caixa input{width:100%;box-sizing:border-box;padding:.6rem;font:inherit;background:light-dark(white,#0d0d0d);color:light-dark(#181818,var(--texto-escuro));border:1px solid light-dark(#80909b,var(--borda-escura))}.chat-caixa a{color:#ffceac}
 .chat-log{max-height:36dvh;overflow:auto;margin:.8rem 0}.chat-log p{margin:.4rem 0;padding:.6rem;background:#49342a;color:white}
 @media(max-width:52rem){body:has(#aviso-cookies:not([hidden])) .chat-abrir{bottom:auto;top:.1rem;font-size:.75rem;left:50%;transform:translateX(-50%);padding:.25rem}.chat-abrir{bottom:.5rem}}
 
 .marca .simbolo{width:2.25rem;height:2.25rem;object-fit:contain}
 .rodape .simbolo,:root[data-tema="escuro"] .marca .simbolo{background:#fff9ed;padding:2px}
-/* Ondas de tinta suaves no fundo das seções. */
-.hero,
-.faixa-servicos {
-  --tinta-onda: light-dark(#a55e3214, #ffc39a17);
-  --tinta-onda-suave: light-dark(#a55e3209, #ffc39a0d);
-  background-image:
-    radial-gradient(ellipse 75% 105% at var(--origem-onda),
-      transparent 35%, var(--tinta-onda) 37%, transparent 39%,
-      transparent 43%, var(--tinta-onda-suave) 46%, transparent 49%,
-      transparent 57%, var(--tinta-onda) 59%, transparent 62%,
-      transparent 69%, var(--tinta-onda-suave) 71%, transparent 75%),
-    radial-gradient(ellipse 67% 91% at var(--origem-onda),
-      transparent 25%, var(--tinta-onda-suave) 36%, transparent 50%);
-  background-repeat: no-repeat;
-}
-.hero {
-  --origem-onda: 103% -12%;
-  background-position: right top;
-  background-size: min(68%, 38rem) 18rem;
-}
-.faixa-servicos {
-  --origem-onda: -12% 114%;
-  background-position: left bottom;
-  background-size: min(70%, 38rem) 17rem;
-}
-.alto-contraste :is(.hero, .faixa-servicos) { background-image: none; }
 .apresentacao .card:hover .card-grafico span{translate:0 0;scale:2}
-.chat-caixa{padding:0;border:1px solid #b49a80;border-radius:8px;background:#fff8ea;color:#30241d;width:min(29rem,94vw);box-shadow:0 18px 85px #24160d55}
-.chat-caixa header{padding:1rem 1.2rem;background:#442e22;color:white}
+.chat-caixa{padding:0;border:1px solid #b49a80;border-radius:8px;background:light-dark(#fff8ea,var(--papel-escuro));color:light-dark(#30241d,var(--texto-escuro));width:min(29rem,94vw);box-shadow:0 18px 85px #24160d55}
+.chat-caixa header{padding:1rem 1.2rem;background:light-dark(#442e22,var(--relevo-escuro));color:white}
 .chat-caixa header small{font:600 .8rem/1.6 Manrope,system-ui;color:#ffd6af}
 .chat-caixa header button{background:transparent;border:1px solid #b19580;color:white;min-width:44px;min-height:44px}
 .chat-caixa .chat-log{padding:.8rem 1rem;margin:0;max-height:32dvh}
-.chat-caixa .chat-log p{max-width:92%;background:#f0e4cf;color:#31251d;border-radius:0 8px 8px;padding:.75rem .9rem}
-.chat-caixa .chat-log .mensagem-cliente{margin-left:auto;background:#543928;color:#fff8ed;border-radius:8px 0 8px 8px}
-.chat-caixa .chat-log a{display:block;color:#873914;font-weight:700}
+.chat-caixa .chat-log p{max-width:92%;background:light-dark(#f0e4cf,var(--relevo-escuro));color:light-dark(#31251d,var(--texto-escuro));border-radius:0 8px 8px;padding:.75rem .9rem}
+.chat-caixa .chat-log .mensagem-cliente{margin-left:auto;background:light-dark(#543928,#3a322d);color:#fff8ed;border-radius:8px 0 8px 8px}
+.chat-caixa .chat-log a{display:block;color:light-dark(#873914,var(--destaque-escuro));font-weight:700}
 .chat-caixa .sugestoes{display:flex;flex-wrap:wrap;gap:.4rem;padding:0 1rem .9rem}
-.chat-caixa .sugestoes button{border:1px solid #bda68d;background:#fff9ef;color:#753513;font-size:.86rem;padding:.55rem .65rem}
-.chat-caixa .sugestoes button:hover{background:#f2e2c8}
+.chat-caixa .sugestoes button{border:1px solid #bda68d;background:light-dark(#fff9ef,var(--papel-escuro));color:light-dark(#753513,var(--destaque-escuro));font-size:.86rem;padding:.55rem .65rem}
+.chat-caixa .sugestoes button:hover{background:light-dark(#f2e2c8,var(--relevo-escuro))}
 .chat-caixa form{padding:.85rem 1rem 1rem;border-top:1px solid #deceb9}
-.chat-caixa label{font-size:.9rem;font-weight:700;color:#433026}
+.chat-caixa label{font-size:.9rem;font-weight:700;color:light-dark(#433026,var(--texto-escuro))}
 .chat-compor{display:flex;gap:.4rem}.chat-compor input{min-width:0}.chat-compor button{background:#934019;color:white;border:0}
 #pausa-slide{position:absolute;right:1rem;top:1rem;z-index:2;border:1px solid #fff7;background:#251b16e8;color:white;font:inherit;font-size:.85rem;padding:.5rem .8rem;cursor:pointer}

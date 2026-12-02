@@ -6,20 +6,14 @@
   <meta name="description" content="Gestão de TI, suporte corporativo, segurança e infraestrutura em Campinas. Conheça os serviços da Linche TI.">
   <title>Linche TI | Gestão de TI em Campinas</title>
   <link rel="icon" href="imagens/favicon-linche.jpg" type="image/jpeg">
-  <script>
-    try {
-      const tema = localStorage.getItem("linche-ti.tema");
-      if (tema === "claro" || tema === "escuro") document.documentElement.dataset.tema = tema;
-    } catch {
-      // A preferência do sistema cobre a abertura sem armazenamento local.
-    }
-  </script>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
-  <link rel="stylesheet" href="experiencia.css">
-  <script src="experiencia.js" defer></script>
-  <link rel="stylesheet" href="acessibilidade.css">
-  <script src="acessibilidade.js" defer></script>
+  <script src="aparencia.js"></script>
+  <link rel="stylesheet" href="aparencia.css">
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="script.js?v=2" defer></script>
+  <link rel="stylesheet" href="experiencia.css?v=2">
+  <script src="experiencia.js?v=2" defer></script>
+  <link rel="stylesheet" href="acessibilidade.css?v=2">
+  <script src="acessibilidade.js?v=2" defer></script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -103,7 +97,7 @@
     <section class="container sobre" id="sobre" aria-labelledby="titulo-sobre">
       <figure class="sobre-foto">
         <img src="imagens/escritorio.jpg" alt="Profissional organizando as conexões de uma estação de trabalho" width="1400" height="933" loading="lazy">
-        <figcaption>Suporte de TI no ambiente de trabalho · Foto ilustrativa</figcaption>
+        <figcaption>Suporte de TI no ambiente de trabalho</figcaption>
       </figure>
       <div class="sobre-texto">
         <p class="rotulo">Quem somos</p>
@@ -170,7 +164,7 @@
       <div class="secao-topo">
         <p class="rotulo">Galeria</p>
         <h2 id="titulo-galeria">Por dentro da infraestrutura</h2>
-        <p>Fotos ilustrativas de ferramentas e ambientes comuns no trabalho de TI. Selecione uma para ampliar.</p>
+        <p>Selecione uma imagem para ampliar.</p>
       </div>
       <div class="galeria-grid">
         <a class="galeria-item" href="#foto-suporte" aria-label="Ampliar foto de suporte em campo">
@@ -206,7 +200,7 @@
             <a href="https://maps.google.com/?cid=10164631095737563468">Rua Jacareí, 28 · Vila Carlito · Campinas, SP</a>
           </address>
         </div>
-        <form id="form-contato" action="contato.php" method="post" enctype="multipart/form-data">
+        <form id="form-contato" action="contato.php" method="post">
           <h3>Prepare um e-mail</h3>
           <label for="nome">Seu nome</label>
           <input id="nome" name="nome" type="text" autocomplete="name" minlength="2" maxlength="90" required>
@@ -229,18 +223,10 @@
             <label><input type="radio" name="canal" value="email" checked required> E-mail</label>
             <label><input type="radio" name="canal" value="telefone"> Telefone</label>
           </fieldset>
-          <fieldset>
-            <legend>O que gostaria de receber? <span>(opcional)</span></legend>
-            <label><input type="checkbox" name="interesses[]" value="proposta"> Proposta de serviço</label>
-            <label><input type="checkbox" name="interesses[]" value="reuniao"> Horários para uma reunião</label>
-          </fieldset>
           <label for="data">Data preferida para conversar <span>(opcional)</span></label>
           <input id="data" name="data" type="date">
           <label for="mensagem">Como podemos ajudar?</label>
           <textarea id="mensagem" name="mensagem" rows="3" minlength="10" maxlength="800" required></textarea>
-          <label for="anexo">Anexo <span>(opcional)</span></label>
-          <input id="anexo" name="anexo" type="file" accept="image/jpeg,image/png,application/pdf" aria-describedby="limite-anexo">
-          <small class="form-nota" id="limite-anexo">PDF, JPG ou PNG de até 2 MB.</small>
           <button class="botao" type="submit">Baixar rascunho de e-mail</button>
           <p class="form-nota">Abra o arquivo .eml em um aplicativo de e-mail e revise o rascunho. O formulário não envia a mensagem.</p>
         </form>
@@ -275,7 +261,6 @@
       </nav>
     </div>
     <div class="container rodape-base">
-      <span>Linche TI · Projeto acadêmico de redesign</span>
       <a href="#privacidade" id="privacidade-rodape">Cookies e privacidade</a>
     </div>
   </footer>
@@ -343,7 +328,7 @@
       <a class="control fechar" href="#galeria" data-fechar aria-label="Fechar">×</a>
       <figure>
         <img src="imagens/suporte.jpg" alt="Técnico manuseando cabos em um rack de rede" width="1400" height="933" loading="lazy">
-        <figcaption id="legenda-suporte"><strong>Suporte em campo</strong><span>Manutenção e configuração de equipamentos de TI. Foto ilustrativa.</span></figcaption>
+        <figcaption id="legenda-suporte"><strong>Suporte em campo</strong><span>Manutenção e configuração de equipamentos de TI.</span></figcaption>
       </figure>
       <nav class="controles-foto" aria-label="Navegação da galeria">
         <a href="#foto-redes" data-foto-anterior>Anterior</a>
@@ -359,7 +344,7 @@
       <a class="control fechar" href="#galeria" data-fechar aria-label="Fechar">×</a>
       <figure>
         <img src="imagens/componentes.jpg" alt="Detalhe de uma placa-mãe com o encaixe do processador" width="1450" height="2175" loading="lazy">
-        <figcaption id="legenda-monitoramento"><strong>Componentes de computador</strong><span>A placa-mãe conecta o processador, a memória e outros componentes. Foto ilustrativa.</span></figcaption>
+        <figcaption id="legenda-monitoramento"><strong>Componentes de computador</strong><span>A placa-mãe conecta o processador, a memória e outros componentes.</span></figcaption>
       </figure>
       <nav class="controles-foto" aria-label="Navegação da galeria">
         <a href="#foto-suporte" data-foto-anterior>Anterior</a>
@@ -375,7 +360,7 @@
       <a class="control fechar" href="#galeria" data-fechar aria-label="Fechar">×</a>
       <figure>
         <img src="imagens/nuvem.jpg" alt="Servidores instalados em um rack de equipamentos" width="1400" height="933" loading="lazy">
-        <figcaption id="legenda-nuvem"><strong>Infraestrutura de servidores</strong><span>Ambientes que sustentam aplicações e armazenamento. Foto ilustrativa.</span></figcaption>
+        <figcaption id="legenda-nuvem"><strong>Infraestrutura de servidores</strong><span>Ambientes que sustentam aplicações e armazenamento.</span></figcaption>
       </figure>
       <nav class="controles-foto" aria-label="Navegação da galeria">
         <a href="#foto-monitoramento" data-foto-anterior>Anterior</a>
@@ -391,7 +376,7 @@
       <a class="control fechar" href="#galeria" data-fechar aria-label="Fechar">×</a>
       <figure>
         <img src="imagens/redes.jpg" alt="Cabos Ethernet conectados a equipamentos de rede" width="1400" height="933" loading="lazy">
-        <figcaption id="legenda-redes"><strong>Cabeamento e conectividade</strong><span>A base física para a comunicação entre dispositivos. Foto ilustrativa.</span></figcaption>
+        <figcaption id="legenda-redes"><strong>Cabeamento e conectividade</strong><span>A base física para a comunicação entre dispositivos.</span></figcaption>
       </figure>
       <nav class="controles-foto" aria-label="Navegação da galeria">
         <a href="#foto-nuvem" data-foto-anterior>Anterior</a>

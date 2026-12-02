@@ -1,10 +1,6 @@
 (() => {
   const abrir = document.querySelector(".abrir-acessibilidade");
   if (!abrir) return;
-  const raiz = document.documentElement;
-  const chave = "linche-ti.acessibilidade";
-  let preferencias = {};
-  try { preferencias = JSON.parse(localStorage.getItem(chave)) || {}; } catch {}
   const painel = document.createElement("dialog");
   painel.className = "painel-acessibilidade";
   painel.setAttribute("aria-labelledby", "titulo-acessibilidade");
@@ -27,18 +23,16 @@
   const contraste = painel.querySelector("[name=contraste]");
   const cinza = painel.querySelector("[name=cinza]");
   const tamanho = painel.querySelector("select");
-  contraste.checked = preferencias.contraste === true;
-  cinza.checked = preferencias.cinza === true;
-  tamanho.value = ["125","150"].includes(preferencias.tamanho) ? preferencias.tamanho : "100";
-  function aplicar() {
-    raiz.classList.toggle("alto-contraste", contraste.checked);
-    raiz.classList.toggle("monocromatico", cinza.checked);
-    raiz.style.fontSize = tamanho.value === "100" ? "" : tamanho.value + "%";
+  function preencherPreferencias() {
+    const preferencias = aparencia.lerAcessibilidade();
+    contraste.checked = preferencias.contraste === true;
+    cinza.checked = preferencias.cinza === true;
+    tamanho.value = ["125", "150"].includes(preferencias.tamanho) ? preferencias.tamanho : "100";
   }
-  aplicar();
+  preencherPreferencias();
+  window.addEventListener("aparenciaalterada", preencherPreferencias);
   painel.addEventListener("change", () => {
-    aplicar();
-    try { localStorage.setItem(chave, JSON.stringify({contraste: contraste.checked, cinza: cinza.checked, tamanho: tamanho.value})); } catch {}
+    aparencia.salvarAcessibilidade({ contraste: contraste.checked, cinza: cinza.checked, tamanho: tamanho.value });
   });
   let trecho = "";
   let selecaoPonteiro = "";

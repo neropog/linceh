@@ -24,7 +24,7 @@ Conferência dos 31 itens da [checklist LIMA](https://checklistprojeto1.onrender
 | 11. Download | Link `download` para `guia-servicos.txt`. |
 | 12. Listas variadas | Lista de navegação encadeada, listas ordenadas de passos e lista de definições no guia. |
 | 13. Tabelas | Comparação de serviços com `caption`, `thead`, `tbody`, cabeçalhos identificados e célula `colspan="2"`. |
-| 14. Campos e controles | Contato com POST multipart e campos de texto, área de texto, seleção, rádio, caixas de seleção, arquivo e botão. O PHP prepara o rascunho `.eml`. |
+| 14. Campos e controles | Parcial. O contato usa POST com texto, área de texto, seleção, rádio e botão. O PHP prepara o rascunho `.eml`. As opções de escolha múltipla e envio de arquivo foram retiradas do formulário. |
 | 15. Validação e Regex | `required`, `minlength`, `type` e `pattern` de telefone. O PHP valida os campos e o formato novamente. |
 
 ## Fase 3 · CSS3 e W3C
@@ -36,7 +36,7 @@ Conferência dos 31 itens da [checklist LIMA](https://checklistprojeto1.onrender
 | 18. Menus e submenus | Submenu Serviços acionável por toque e teclado. Escape fecha o submenu e restaura o foco. |
 | 19. Box Model e posicionamento | Margens, bordas e espaçamentos, além de Grid, Flexbox e posicionamentos relativo, absoluto e fixo no site. |
 | 20. Responsividade | Página inicial e guia verificados no Chrome a 1366, 768, 390 e 320 px. |
-| 21. Validação W3C | `index.html` e `guia.html` com zero erros no [Nu HTML Checker](https://validator.w3.org/nu/). As cinco folhas CSS passaram no [W3C CSS Validator](https://jigsaw.w3.org/css-validator/). |
+| 21. Validação W3C | `index.html` e `guia.html` com zero erros no [Nu HTML Checker](https://validator.w3.org/nu/). As folhas CSS passaram no [W3C CSS Validator](https://jigsaw.w3.org/css-validator/). |
 
 ## Fase 4 · Modelagem e documentação
 

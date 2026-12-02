@@ -39,7 +39,7 @@ const origemPortal = location.hostname === "linceh.onrender.com"
   : location.protocol === "file:" ? "http://127.0.0.1:43829/" : "";
 const enderecoPortal = origemPortal + "portal.php";
 const acesso = document.querySelector("[data-portal]");
-if (acesso) acesso.href = enderecoPortal;
+if (acesso) aparencia.prepararLink(acesso, enderecoPortal);
 
 const abrirChat = document.createElement("button");
 abrirChat.type = "button";
@@ -97,9 +97,10 @@ function normalizar(texto) {
   return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
 
-function anexarLink(bloco, url, titulo) {
+function anexarLink(bloco, url, titulo, linkDoPortal = false) {
   const link = document.createElement("a");
-  link.href = url;
+  if (linkDoPortal) aparencia.prepararLink(link, url);
+  else link.href = url;
   link.textContent = titulo;
   bloco.append(link);
 }
@@ -188,7 +189,7 @@ formularioChat.addEventListener("submit", async evento => {
     if (item) {
       const [, texto, aba] = item;
       resposta.textContent = texto + " ";
-      anexarLink(resposta, enderecoPortal + "?aba=" + aba, rotulosAbas[aba]);
+      anexarLink(resposta, enderecoPortal + "?aba=" + aba, rotulosAbas[aba], true);
     } else {
       resposta.textContent = "Minha base local cobre os serviços da Linche. Você pode perguntar, por exemplo, como abrir um chamado ou consultar o monitoramento.";
     }

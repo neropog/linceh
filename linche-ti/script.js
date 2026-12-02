@@ -1,30 +1,3 @@
-const raiz = document.documentElement;
-const botaoTema = document.querySelector("#alternar-tema");
-const temaDoSistema = matchMedia("(prefers-color-scheme: dark)");
-const chaveTema = "linche-ti.tema";
-
-function modoEscuroAtivo() {
-  return raiz.dataset.tema ? raiz.dataset.tema === "escuro" : temaDoSistema.matches;
-}
-
-function atualizarBotaoTema() {
-  botaoTema.setAttribute("aria-pressed", String(modoEscuroAtivo()));
-}
-
-atualizarBotaoTema();
-botaoTema.hidden = false;
-temaDoSistema.addEventListener("change", atualizarBotaoTema);
-botaoTema.addEventListener("click", () => {
-  const tema = modoEscuroAtivo() ? "claro" : "escuro";
-  raiz.dataset.tema = tema;
-  atualizarBotaoTema();
-  try {
-    localStorage.setItem(chaveTema, tema);
-  } catch {
-    // O tema ainda funciona nesta visita.
-  }
-});
-
 // A animação roda uma vez por bloco. O CSS respeita a preferência de movimento.
 if ("IntersectionObserver" in window) {
   const observador = new IntersectionObserver((entradas) => {

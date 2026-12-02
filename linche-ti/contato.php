@@ -31,7 +31,6 @@ $assuntos = [
     'outro' => 'Outro assunto',
 ];
 $canais = ['email' => 'E-mail', 'telefone' => 'Telefone'];
-$opcoes = ['proposta' => 'Proposta de serviço', 'reuniao' => 'Horários para uma reunião'];
 $nome = textoRecebido('nome');
 $email = textoRecebido('email');
 $telefone = textoRecebido('telefone');
@@ -39,7 +38,6 @@ $mensagem = textoRecebido('mensagem');
 $assunto = $assuntos[textoRecebido('assunto')] ?? null;
 $canal = $canais[textoRecebido('canal')] ?? null;
 $data = textoRecebido('data');
-$interesses = $_POST['interesses'] ?? [];
 
 if (mb_strlen($nome) < 2 || mb_strlen($nome) > 90
     || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 160
@@ -58,32 +56,6 @@ if ($data !== '') {
     }
     $dataFormatada = $dia->format('d/m/Y');
 }
-if (!is_array($interesses)) {
-    responderErro('Confira os interesses selecionados.');
-}
-$selecionados = [];
-foreach ($interesses as $interesse) {
-    if (!is_string($interesse) || !isset($opcoes[$interesse])) {
-        responderErro('Confira os interesses selecionados.');
-    }
-    $selecionados[$interesse] = $opcoes[$interesse];
-}
-
-$anexo = $_FILES['anexo'] ?? ['error' => UPLOAD_ERR_NO_FILE];
-$arquivo = null;
-$tipos = ['application/pdf' => 'pdf', 'image/jpeg' => 'jpg', 'image/png' => 'png'];
-if ($anexo['error'] !== UPLOAD_ERR_NO_FILE) {
-    if ($anexo['error'] !== UPLOAD_ERR_OK || $anexo['size'] < 1 || $anexo['size'] > 2_000_000
-        || !is_uploaded_file($anexo['tmp_name'])) {
-        responderErro('Escolha um anexo de até 2 MB.');
-    }
-    $tipo = (new finfo(FILEINFO_MIME_TYPE))->file($anexo['tmp_name']);
-    if (!isset($tipos[$tipo]) || ($arquivo = file_get_contents($anexo['tmp_name'])) === false) {
-        responderErro('O anexo deve ser PDF, JPG ou PNG.');
-    }
-    $nomeAnexo = 'anexo.'.$tipos[$tipo];
-}
-
 $texto = implode("\r\n", [
     'Olá, equipe Linche TI!', '',
     $mensagem, '',
@@ -92,7 +64,6 @@ $texto = implode("\r\n", [
     "Telefone: $telefone",
     "Assunto: $assunto",
     "Canal preferido: $canal",
-    'Interesses: '.($selecionados ? implode(', ', $selecionados) : 'Sem preferência'),
     "Data preferida: $dataFormatada",
 ]);
 $textoMime = "Content-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
@@ -103,14 +74,4 @@ $cabecalho = "To: contato@lincheti.com.br\r\n"
 
 header('Content-Type: application/octet-stream');
 header('Content-Disposition: attachment; filename="contato-linche-ti.eml"');
-if ($arquivo === null) {
-    echo $cabecalho, $textoMime;
-    exit;
-}
-
-$limite = 'linche-'.bin2hex(random_bytes(16));
-echo $cabecalho, "Content-Type: multipart/mixed; boundary=\"$limite\"\r\n\r\n",
-    "--$limite\r\n", $textoMime, "--$limite\r\n",
-    "Content-Type: $tipo\r\nContent-Disposition: attachment; filename=\"$nomeAnexo\"\r\n",
-    "Content-Transfer-Encoding: base64\r\n\r\n", chunk_split(base64_encode($arquivo)),
-    "--$limite--\r\n";
+echo $cabecalho, $textoMime;

@@ -90,18 +90,24 @@ try {
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Área do cliente | Linche TI</title>
   <link rel="icon" href="imagens/favicon-linche.jpg">
-  <link rel="stylesheet" href="portal.css">
-  <link rel="stylesheet" href="experiencia.css">
-  <script src="experiencia.js" defer></script>
-  <link rel="stylesheet" href="acessibilidade.css">
-  <script src="acessibilidade.js" defer></script>
+  <script src="aparencia.js"></script>
+  <link rel="stylesheet" href="aparencia.css">
+  <link rel="stylesheet" href="portal.css?v=2">
+  <link rel="stylesheet" href="experiencia.css?v=2">
+  <script src="experiencia.js?v=2" defer></script>
+  <link rel="stylesheet" href="acessibilidade.css?v=2">
+  <script src="acessibilidade.js?v=2" defer></script>
 </head>
 <body class="portal">
   <a class="atalho-conteudo" href="#conteudo">Pular para o conteúdo</a>
   <header class="topo">
-    <a href="index.html" class="assinatura">Linche <b>TI</b></a>
+    <a href="index.html" class="assinatura" data-site-publico>Linche <span class="marca-ti">TI</span></a>
     <span>Área do cliente</span>
     <button type="button" class="abrir-acessibilidade" aria-haspopup="dialog" hidden>Acessibilidade</button>
+    <button class="control tema" id="alternar-tema" type="button" aria-label="Modo escuro" aria-pressed="false" title="Modo escuro" hidden>
+      <span class="tema-lua" aria-hidden="true">☾</span>
+      <span class="tema-sol" aria-hidden="true">☼</span>
+    </button>
     <?php if ($cliente): ?>
       <form method="post">
         <?php token(); ?>
@@ -110,7 +116,7 @@ try {
     <?php endif ?>
   </header>
   <main class="portal-corpo" id="conteudo" tabindex="-1">
-    <nav class="trilha" aria-label="Caminho de navegação"><a href="index.html">Linche TI</a> / Portal do cliente<?php if ($cliente): ?> / <?= h($abas[$aba]) ?><?php endif ?></nav>
+    <nav class="trilha" aria-label="Caminho de navegação"><a href="index.html" data-site-publico>Linche TI</a> / Portal do cliente<?php if ($cliente): ?> / <?= h($abas[$aba]) ?><?php endif ?></nav>
     <?php if ($erro): ?>
       <p role="alert" class="alerta"><?= h($erro) ?></p>
     <?php endif ?>
@@ -195,7 +201,7 @@ try {
             <?php endforeach ?>
           <?php elseif ($aba === 'planos'): ?>
             <p>Seleção atual · <strong><?= h($cliente['plano']) ?></strong></p>
-            <p>Opções demonstrativas do projeto acadêmico. A escolha fica registrada nesta conta, sem contratação ou cobrança.</p>
+            <p>A escolha fica registrada nesta conta, sem contratação ou cobrança.</p>
             <form class="ficha" method="post">
               <?php token(); ?>
               <label>Perfil de serviço<select name="plano">

@@ -55,7 +55,7 @@ erDiagram
 
 - De cliente para registros: mínimo 0, máximo N.
 - De registro para cliente: mínimo 1, máximo 1.
-- O rascunho de contato e seus anexos são processados na requisição e devolvidos como arquivo. As notícias vêm de RSS e usam arquivos JSON como cache. Esses fluxos não gravam tabelas.
+- O rascunho de contato é gerado na requisição e devolvido como arquivo. As notícias vêm de RSS e usam arquivos JSON como cache. Esses fluxos não gravam tabelas.
 
 ### Dicionário de dados
 
@@ -76,3 +76,7 @@ Os tipos principais correspondem ao [PostgreSQL publicado](banco-postgres.sql). 
 | `registros.criado` | TIMESTAMP | Não / conforme o padrão TIMESTAMP da versão/configuração, sem NOT NULL explícito no DDL local | CURRENT_TIMESTAMP | Data e hora do registro, geradas pelo banco. |
 
 O PostgreSQL aplica um índice único sobre `LOWER(email)`. O MariaDB usa `UNIQUE` com collation que ignora maiúsculas e minúsculas. A aplicação valida os valores de plano, vincula os registros à conta autenticada e usa consultas parametrizadas. A regra de telefone do formulário de contato tem a mesma estrutura no HTML e no PHP, com DDD e número residencial ou celular.
+
+### Créditos do vídeo
+
+O vídeo reúne fotografias do Pexels de [suporte em campo](https://www.pexels.com/photo/442150/), [corredor de servidores](https://www.pexels.com/photo/325229/) e [cabeamento de rede](https://www.pexels.com/photo/2881229/), usadas sob a [licença do Pexels](https://www.pexels.com/license/).
