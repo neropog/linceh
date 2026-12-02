@@ -23,7 +23,32 @@
 
 .marca .simbolo{width:2.25rem;height:2.25rem;object-fit:contain}
 .rodape .simbolo,:root[data-tema="escuro"] .marca .simbolo{background:#fff9ed;padding:2px}
-body::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;background:url(imagens/suminagashi.png) center/cover no-repeat;opacity:.085}
+/* Ondas de tinta suaves no fundo das seções. */
+.hero,
+.faixa-servicos {
+  --tinta-onda: light-dark(#a55e3214, #ffc39a17);
+  --tinta-onda-suave: light-dark(#a55e3209, #ffc39a0d);
+  background-image:
+    radial-gradient(ellipse 75% 105% at var(--origem-onda),
+      transparent 35%, var(--tinta-onda) 37%, transparent 39%,
+      transparent 43%, var(--tinta-onda-suave) 46%, transparent 49%,
+      transparent 57%, var(--tinta-onda) 59%, transparent 62%,
+      transparent 69%, var(--tinta-onda-suave) 71%, transparent 75%),
+    radial-gradient(ellipse 67% 91% at var(--origem-onda),
+      transparent 25%, var(--tinta-onda-suave) 36%, transparent 50%);
+  background-repeat: no-repeat;
+}
+.hero {
+  --origem-onda: 103% -12%;
+  background-position: right top;
+  background-size: min(68%, 38rem) 18rem;
+}
+.faixa-servicos {
+  --origem-onda: -12% 114%;
+  background-position: left bottom;
+  background-size: min(70%, 38rem) 17rem;
+}
+.alto-contraste :is(.hero, .faixa-servicos) { background-image: none; }
 .apresentacao .card:hover .card-grafico span{translate:0 0;scale:2}
 .chat-caixa{padding:0;border:1px solid #b49a80;border-radius:8px;background:#fff8ea;color:#30241d;width:min(29rem,94vw);box-shadow:0 18px 85px #24160d55}
 .chat-caixa header{padding:1rem 1.2rem;background:#442e22;color:white}
