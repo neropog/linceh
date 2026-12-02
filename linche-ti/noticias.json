@@ -1,0 +1,37 @@
+{
+  "data": "01/12/2026",
+  "materias": [
+    {
+      "area": "Segurança e monitoramento",
+      "titulo": "Microsoft analisa ameaças a ambientes Linux",
+      "fonte": "Microsoft Security",
+      "contexto": "A análise ajuda a entender por que acompanhar eventos em servidores Linux faz parte da gestão de segurança.",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+      "data": "01/12/2026"
+    },
+    {
+      "area": "Nuvem e backup",
+      "titulo": "AWS apresenta proteção para cargas locais e autogerenciadas",
+      "fonte": "AWS Storage",
+      "contexto": "Para definir uma rotina de backup, a equipe precisa considerar tanto os serviços em nuvem quanto os sistemas que continuam no escritório.",
+      "url": "https://aws.amazon.com/blogs/storage/protect-on-premises-and-self-managed-workloads-with-aws-backup/",
+      "data": "29/11/2026"
+    },
+    {
+      "area": "Gestão de TI e suporte",
+      "titulo": "Azure amplia a oferta de máquinas virtuais Cobalt 200",
+      "fonte": "Microsoft Azure",
+      "contexto": "Novas opções de máquinas virtuais exigem avaliar compatibilidade, capacidade e custos antes de migrar aplicações.",
+      "url": "https://azure.microsoft.com/en-us/blog/azure-cobalt-200-vms-now-available-proven-on-real-workloads-and-built-for-the-agentic-era/",
+      "data": "17/11/2026"
+    },
+    {
+      "area": "Redes e Microsoft 365",
+      "titulo": "Microsoft aproxima o CRM das ferramentas de trabalho",
+      "fonte": "Microsoft 365",
+      "contexto": "Ao integrar novos aplicativos, a equipe de TI precisa revisar permissões, acesso às contas e suporte aos usuários.",
+      "url": "https://www.microsoft.com/en-us/copilot/blog/2026/10/08/bringing-crm-into-the-flow-of-work-and-agents-into-business-process-for-sales-and-service-teams/",
+      "data": "08/10/2026"
+    }
+  ]
+}

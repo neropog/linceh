@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Gestão de TI, suporte corporativo, segurança e infraestrutura em Campinas. Conheça os serviços da Linche TI.">
+  <title>Linche TI | Gestão de TI em Campinas</title>
+  <link rel="icon" href="imagens/favicon-linche.jpg" type="image/jpeg">
+  <script>
+    try {
+      const tema = localStorage.getItem("linche-ti.tema");
+      if (tema === "claro" || tema === "escuro") document.documentElement.dataset.tema = tema;
+    } catch {
+      // A preferência do sistema cobre a abertura sem armazenamento local.
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="experiencia.css">
+  <script src="experiencia.js" defer></script>
+<link rel="stylesheet" href="acessibilidade.css"><script src="acessibilidade.js" defer></script></head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="cabecalho">
+    <div class="barra">
+      <div class="container barra-interna">
+        <span>Campinas, SP · Desde 2004</span>
+        <a href="tel:+551932413200">(19) 3241-3200</a>
+      </div>
+    </div>
+    <div class="container navegacao">
+      <a class="marca" href="#hero"><img class="simbolo" src="imagens/simbolo-linche.png" alt="" width="36" height="36"><span>Linche<span class="marca-ti"> TI</span></span></a>
+      <nav aria-label="Navegação principal"><button type="button" class="abrir-acessibilidade" aria-haspopup="dialog" hidden>Acessibilidade</button>
+        <a href="#sobre">Quem somos</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#galeria">Galeria</a>
+      </nav>
+      <div class="navegacao-acoes">
+        <button class="control tema" id="alternar-tema" type="button" aria-label="Modo escuro" aria-pressed="false" title="Modo escuro" hidden>
+          <span class="tema-lua" aria-hidden="true">☾</span>
+          <span class="tema-sol" aria-hidden="true">☼</span>
+        </button>
+        <a class="botao botao-compacto" href="portal.php" data-portal>Área do cliente</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <section class="hero container" id="hero" aria-labelledby="titulo">
+      <div class="banner">
+        <div class="hero-texto">
+          <p class="rotulo">Serviços gerenciados de TI</p>
+          <h1 id="titulo">Gestão de TI, <span>da rede ao backup.</span></h1>
+          <p>A Linche acompanha servidores, protege os dados da empresa e atende quem usa a tecnologia todos os dias.</p>
+          <div class="hero-acoes">
+            <a class="botao" href="#contato">Converse com a equipe</a>
+            <a class="link-claro" href="#servicos">Conheça os serviços</a>
+          </div>
+        </div>
+        <div class="carrossel" aria-label="Áreas de atuação da Linche TI">
+          <figure class="slide">
+            <img src="imagens/corredor-servidores.jpg" alt="Corredor central entre duas fileiras de servidores" width="1450" height="507" fetchpriority="high">
+            <figcaption>Segurança e monitoramento</figcaption>
+          </figure>
+          <figure class="slide" hidden>
+            <img src="imagens/equipe.jpg" alt="Profissionais conversando em uma mesa de trabalho" width="1400" height="933">
+            <figcaption>Gestão de TI e suporte</figcaption>
+          </figure>
+          <figure class="slide" hidden>
+            <img src="imagens/rack.jpg" alt="Fileira de racks em uma sala de servidores" width="1400" height="931">
+            <figcaption>Nuvem e backup</figcaption>
+          </figure>
+          <button type="button" id="pausa-slide" hidden>Pausar</button>
+          <div class="controles-slide" hidden>
+            <button class="control" type="button" data-slide="-1" aria-label="Slide anterior">‹</button>
+            <span id="posicao-slide" aria-live="polite">1 / 3</span>
+            <button class="control" type="button" data-slide="1" aria-label="Próximo slide">›</button>
+          </div>
+        </div>
+      </div>
+      <div class="resumo">
+        <p><strong>Desde 2004</strong><span>TI para empresas</span></p>
+        <p><strong>24 horas</strong><span>Monitoramento de ativos</span></p>
+        <p><strong>Campinas, SP</strong><span>Sede da Linche</span></p>
+      </div>
+    </section>
+
+    <section class="container sobre" id="sobre" aria-labelledby="titulo-sobre">
+      <figure class="sobre-foto">
+        <img src="imagens/escritorio.jpg" alt="Profissional organizando as conexões de uma estação de trabalho" width="1400" height="933" loading="lazy">
+        <figcaption>Suporte de TI no ambiente de trabalho · Foto ilustrativa</figcaption>
+      </figure>
+      <div class="sobre-texto">
+        <p class="rotulo">Quem somos</p>
+        <h2 id="titulo-sobre">Uma equipe de TI por perto, mesmo à distância.</h2>
+        <p>Desde 2004, a Linche Tecnologia atende empresas a partir de Campinas. O trabalho inclui resolver os problemas de hoje e acompanhar a infraestrutura para reduzir as interrupções de amanhã.</p>
+        <p>Seja para organizar a rede, planejar um backup ou atender um chamado, você conversa com uma equipe que conhece o seu ambiente de trabalho.</p>
+        <a class="link-texto" href="#servicos">Veja como podemos ajudar</a>
+      </div>
+    </section>
+
+    <section class="faixa-servicos" id="servicos" aria-labelledby="titulo-servicos">
+      <div class="container">
+        <div class="secao-topo">
+          <p class="rotulo">Serviços</p>
+          <h2 id="titulo-servicos">Serviços para a sua operação</h2>
+          <p>Do suporte aos usuários à recuperação de arquivos, conheça as frentes de trabalho da equipe.</p>
+        </div>
+        <div class="servicos-grid">
+          <article class="card-espaco" data-tilt>
+            <div class="card">
+              <div class="card-grafico card-grafico-suporte" aria-hidden="true"><span></span></div>
+              <div class="card-texto">
+                <h3>Gestão de TI e suporte</h3>
+                <p>Apoio para os chamados do dia a dia e acompanhamento dos equipamentos da sua empresa.</p>
+                <a class="link-texto" href="#servico-gestao" aria-label="Ver detalhes de Gestão de TI e suporte">Ver detalhes <span aria-hidden="true">+</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="card-espaco" data-tilt>
+            <div class="card">
+              <div class="card-grafico card-grafico-escudo" aria-hidden="true"><span></span></div>
+              <div class="card-texto">
+                <h3>Segurança e monitoramento</h3>
+                <p>Monitoramento 24 horas, firewalls e controle de acesso para reduzir riscos na operação.</p>
+                <a class="link-texto" href="#servico-seguranca" aria-label="Ver detalhes de Segurança e monitoramento">Ver detalhes <span aria-hidden="true">+</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="card-espaco" data-tilt>
+            <div class="card">
+              <div class="card-grafico card-grafico-servidor" aria-hidden="true"><span></span></div>
+              <div class="card-texto">
+                <h3>Nuvem e backup</h3>
+                <p>Servidores em nuvem, cópias de segurança e planejamento para recuperar dados.</p>
+                <a class="link-texto" href="#servico-nuvem" aria-label="Ver detalhes de Nuvem e backup">Ver detalhes <span aria-hidden="true">+</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="card-espaco" data-tilt>
+            <div class="card">
+              <div class="card-grafico card-grafico-rede" aria-hidden="true"><span></span></div>
+              <div class="card-texto">
+                <h3>Redes e Microsoft 365</h3>
+                <p>Conectividade no escritório e ferramentas de colaboração para o seu time.</p>
+                <a class="link-texto" href="#servico-infraestrutura" aria-label="Ver detalhes de Redes e Microsoft 365">Ver detalhes <span aria-hidden="true">+</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="container galeria" id="galeria" aria-labelledby="titulo-galeria">
+      <div class="secao-topo">
+        <p class="rotulo">Galeria</p>
+        <h2 id="titulo-galeria">Por dentro da infraestrutura</h2>
+        <p>Fotos ilustrativas de ferramentas e ambientes comuns no trabalho de TI. Selecione uma para ampliar.</p>
+      </div>
+      <div class="galeria-grid">
+        <a class="galeria-item" href="#foto-suporte" aria-label="Ampliar foto de suporte em campo">
+          <img src="imagens/suporte.jpg" alt="Técnico manuseando cabos em um rack de rede" width="1400" height="933" loading="lazy">
+          <span>Suporte em campo<span class="ampliar" aria-hidden="true">+</span></span>
+        </a>
+        <a class="galeria-item" href="#foto-monitoramento" aria-label="Ampliar foto de componentes de computador">
+          <img src="imagens/componentes.jpg" alt="Detalhe de uma placa-mãe com o encaixe do processador" width="1450" height="2175" loading="lazy">
+          <span>Componentes de computador<span class="ampliar" aria-hidden="true">+</span></span>
+        </a>
+        <a class="galeria-item" href="#foto-nuvem" aria-label="Ampliar foto de infraestrutura de servidores">
+          <img src="imagens/nuvem.jpg" alt="Servidores instalados em um rack de equipamentos" width="1400" height="933" loading="lazy">
+          <span>Infraestrutura de servidores<span class="ampliar" aria-hidden="true">+</span></span>
+        </a>
+        <a class="galeria-item" href="#foto-redes" aria-label="Ampliar foto de cabeamento e conectividade">
+          <img src="imagens/redes.jpg" alt="Cabos Ethernet conectados a equipamentos de rede" width="1400" height="933" loading="lazy">
+          <span>Cabeamento e conectividade<span class="ampliar" aria-hidden="true">+</span></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="contato" id="contato" aria-labelledby="titulo-contato" tabindex="-1">
+      <div class="container contato-grid">
+        <div>
+          <p class="rotulo">Contato</p>
+          <h2 id="titulo-contato">Vamos falar sobre a sua TI?</h2>
+          <p>Conte o que sua equipe precisa resolver ou melhorar. A conversa pode começar por telefone, WhatsApp ou e-mail.</p>
+          <a class="botao" href="https://wa.me/551932413200">Conversar no WhatsApp</a>
+          <address>
+            <a href="tel:+551932413200">(19) 3241-3200</a>
+            <a href="mailto:contato@lincheti.com.br">contato@lincheti.com.br</a>
+            <a href="https://maps.google.com/?cid=10164631095737563468">Rua Jacareí, 28 · Vila Carlito · Campinas, SP</a>
+          </address>
+        </div>
+        <form id="form-contato" hidden>
+          <h3>Prepare um e-mail</h3>
+          <label for="nome">Seu nome</label>
+          <input id="nome" name="nome" autocomplete="name" maxlength="90" required>
+          <label for="email">Seu e-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="160" required>
+          <label for="data">Data preferida para conversar <span>(opcional)</span></label>
+          <input id="data" name="data" type="date">
+          <label for="mensagem">Como podemos ajudar?</label>
+          <textarea id="mensagem" name="mensagem" rows="3" maxlength="800" required></textarea>
+          <button class="botao" type="submit">Abrir no aplicativo de e-mail</button>
+          <p class="form-nota">Confira a mensagem no seu aplicativo antes de enviar.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape-grid">
+      <div>
+        <a class="marca" href="#hero"><img class="simbolo" src="imagens/simbolo-linche.png" alt="" width="36" height="36"><span>Linche<span class="marca-ti"> TI</span></span></a>
+        <p>Gestão de TI e suporte corporativo em Campinas.</p>
+      </div>
+      <nav aria-label="Navegação do rodapé">
+        <h2>Explore</h2>
+        <a href="#hero">Início</a>
+        <a href="#sobre">Quem somos</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <nav aria-label="Canais oficiais">
+        <h2>Acompanhe</h2>
+        <a href="https://wa.me/551932413200">WhatsApp</a>
+        <a href="https://www.instagram.com/linche.ti/">Instagram</a>
+        <a href="https://www.facebook.com/lincheti">Facebook</a>
+        <a href="https://www.linkedin.com/company/linche">LinkedIn</a>
+        <a href="https://lincheti.com.br/">Site oficial</a>
+        <a href="https://maps.google.com/?cid=10164631095737563468">Como chegar</a>
+      </nav>
+    </div>
+    <div class="container rodape-base">
+      <span>Linche TI · Projeto acadêmico de redesign</span>
+      <a href="#privacidade" id="privacidade-rodape">Cookies e privacidade</a>
+    </div>
+  </footer>
+
+  <aside class="aviso-cookies" id="aviso-cookies" aria-label="Aviso de cookies" hidden>
+    <div>
+      <strong>Cookies e armazenamento</strong>
+      <p>Guardamos o tema e sua escolha sobre este aviso. A área do cliente usa um cookie de sessão. <a href="#privacidade">Saiba mais</a></p>
+    </div>
+    <button class="botao botao-compacto" type="button" id="aceitar-cookies">Entendi</button>
+  </aside>
+
+  <!-- A âncora muda o fragmento da URL. O CSS exibe o painel correspondente com :target. -->
+  <div class="sobreposicao" id="servico-gestao" role="dialog" aria-modal="true" aria-labelledby="titulo-gestao" tabindex="-1">
+    <a class="fundo-modal" href="#servicos" data-fechar tabindex="-1" aria-hidden="true"></a>
+    <div class="painel-modal">
+      <a class="control fechar" href="#servicos" data-fechar aria-label="Fechar">×</a>
+      <p class="rotulo">Serviços</p>
+      <h2 id="titulo-gestao">Gestão de TI e suporte</h2>
+      <p>Da estação de trabalho ao servidor, a Linche acompanha o ambiente de TI, orienta a equipe e organiza as demandas de suporte.</p>
+      <ul><li>Atendimento aos usuários</li><li>Manutenção preventiva e gestão de ativos</li></ul>
+      <a class="botao" href="#contato">Falar sobre este serviço</a>
+    </div>
+  </div>
+
+  <div class="sobreposicao" id="servico-seguranca" role="dialog" aria-modal="true" aria-labelledby="titulo-seguranca" tabindex="-1">
+    <a class="fundo-modal" href="#servicos" data-fechar tabindex="-1" aria-hidden="true"></a>
+    <div class="painel-modal">
+      <a class="control fechar" href="#servicos" data-fechar aria-label="Fechar">×</a>
+      <p class="rotulo">Serviços</p>
+      <h2 id="titulo-seguranca">Segurança e monitoramento</h2>
+      <p>O monitoramento remoto (RMM) ajuda a identificar sinais de falha. Firewalls e VPNs corporativas apoiam a proteção da rede e dos acessos.</p>
+      <ul><li>Monitoramento remoto de ativos</li><li>Firewalls e VPN corporativa</li></ul>
+      <a class="botao" href="#contato">Falar sobre este serviço</a>
+    </div>
+  </div>
+
+  <div class="sobreposicao" id="servico-nuvem" role="dialog" aria-modal="true" aria-labelledby="titulo-nuvem" tabindex="-1">
+    <a class="fundo-modal" href="#servicos" data-fechar tabindex="-1" aria-hidden="true"></a>
+    <div class="painel-modal">
+      <a class="control fechar" href="#servicos" data-fechar aria-label="Fechar">×</a>
+      <p class="rotulo">Serviços</p>
+      <h2 id="titulo-nuvem">Nuvem e backup</h2>
+      <p>A Linche ajuda a planejar a infraestrutura em nuvem e a rotina de backup de acordo com os sistemas e arquivos que sua operação precisa recuperar.</p>
+      <ul><li>Migração e gestão de servidores</li><li>Backup em nuvem e recuperação de dados</li></ul>
+      <a class="botao" href="#contato">Falar sobre este serviço</a>
+    </div>
+  </div>
+
+  <div class="sobreposicao" id="servico-infraestrutura" role="dialog" aria-modal="true" aria-labelledby="titulo-infraestrutura" tabindex="-1">
+    <a class="fundo-modal" href="#servicos" data-fechar tabindex="-1" aria-hidden="true"></a>
+    <div class="painel-modal">
+      <a class="control fechar" href="#servicos" data-fechar aria-label="Fechar">×</a>
+      <p class="rotulo">Serviços</p>
+      <h2 id="titulo-infraestrutura">Redes e Microsoft 365</h2>
+      <p>Projetos de rede, cabeamento e telefonia se somam à consultoria em Microsoft 365 para organizar o acesso a e-mails, arquivos e ferramentas de trabalho.</p>
+      <ul><li>Redes, Wi-Fi e telefonia corporativa</li><li>Consultoria e implantação de Microsoft 365</li></ul>
+      <a class="botao" href="#contato">Falar sobre este serviço</a>
+    </div>
+  </div>
+
+  <div class="sobreposicao lightbox" id="foto-suporte" role="dialog" aria-modal="true" aria-labelledby="legenda-suporte" tabindex="-1">
+    <a class="fundo-modal" href="#galeria" data-fechar tabindex="-1" aria-hidden="true"></a>
+    <div class="painel-modal painel-foto">
+      <a class="control fechar" href="#galeria" data-fechar aria-label="Fechar">×</a>
+      <figure>
+        <img src="imagens/suporte.jpg" alt="Técnico manuseando cabos em um rack de rede" width="1400" height="933" loading="lazy">
+        <figcaption id="legenda-suporte"><strong>Suporte em campo</strong><span>Manutenção e configuração de equipamentos de TI. Foto ilustrativa.</span></figcaption>
+      </figure>
+      <nav class="controles-foto" aria-label="Navegação da galeria">
+        <a href="#foto-redes" data-foto-anterior>Anterior</a>
+        <span>1 / 4</span>
+        <a href="#foto-monitoramento" data-foto-proxima>Próxima</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="sobreposicao lightbox" id="foto-monitoramento" role="dialog" aria-modal="true" aria-labelledby="legenda-monitoramento" tabindex="-1">
+    <a class="fundo-modal" href="#galeria" data-fechar tabindex="-1" aria-hidden="true"></a>
+    <div class="painel-modal painel-foto">
+      <a class="control fechar" href="#galeria" data-fechar aria-label="Fechar">×</a>
+      <figure>
+        <img src="imagens/componentes.jpg" alt="Detalhe de uma placa-mãe com o encaixe do processador" width="1450" height="2175" loading="lazy">
+        <figcaption id="legenda-monitoramento"><strong>Componentes de computador</strong><span>A placa-mãe conecta o processador, a memória e outros componentes. Foto ilustrativa.</span></figcaption>
+      </figure>
+      <nav class="controles-foto" aria-label="Navegação da galeria">
+        <a href="#foto-suporte" data-foto-anterior>Anterior</a>
+        <span>2 / 4</span>
+        <a href="#foto-nuvem" data-foto-proxima>Próxima</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="sobreposicao lightbox" id="foto-nuvem" role="dialog" aria-modal="true" aria-labelledby="legenda-nuvem" tabindex="-1">
+    <a class="fundo-modal" href="#galeria" data-fechar tabindex="-1" aria-hidden="true"></a>
+    <div class="painel-modal painel-foto">
+      <a class="control fechar" href="#galeria" data-fechar aria-label="Fechar">×</a>
+      <figure>
+        <img src="imagens/nuvem.jpg" alt="Servidores instalados em um rack de equipamentos" width="1400" height="933" loading="lazy">
+        <figcaption id="legenda-nuvem"><strong>Infraestrutura de servidores</strong><span>Ambientes que sustentam aplicações e armazenamento. Foto ilustrativa.</span></figcaption>
+      </figure>
+      <nav class="controles-foto" aria-label="Navegação da galeria">
+        <a href="#foto-monitoramento" data-foto-anterior>Anterior</a>
+        <span>3 / 4</span>
+        <a href="#foto-redes" data-foto-proxima>Próxima</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="sobreposicao lightbox" id="foto-redes" role="dialog" aria-modal="true" aria-labelledby="legenda-redes" tabindex="-1">
+    <a class="fundo-modal" href="#galeria" data-fechar tabindex="-1" aria-hidden="true"></a>
+    <div class="painel-modal painel-foto">
+      <a class="control fechar" href="#galeria" data-fechar aria-label="Fechar">×</a>
+      <figure>
+        <img src="imagens/redes.jpg" alt="Cabos Ethernet conectados a equipamentos de rede" width="1400" height="933" loading="lazy">
+        <figcaption id="legenda-redes"><strong>Cabeamento e conectividade</strong><span>A base física para a comunicação entre dispositivos. Foto ilustrativa.</span></figcaption>
+      </figure>
+      <nav class="controles-foto" aria-label="Navegação da galeria">
+        <a href="#foto-nuvem" data-foto-anterior>Anterior</a>
+        <span>4 / 4</span>
+        <a href="#foto-suporte" data-foto-proxima>Próxima</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="sobreposicao" id="privacidade" role="dialog" aria-modal="true" aria-labelledby="titulo-privacidade" tabindex="-1">
+    <a class="fundo-modal" href="#privacidade-rodape" data-fechar tabindex="-1" aria-hidden="true"></a>
+    <div class="painel-modal">
+      <a class="control fechar" href="#privacidade-rodape" data-fechar aria-label="Fechar">×</a>
+      <h2 id="titulo-privacidade">Cookies e armazenamento</h2>
+      <p>A página usa o armazenamento local do navegador para lembrar suas preferências de tema e acessibilidade e se você dispensou o aviso. O portal usa um cookie de sessão para manter seu acesso.</p>
+      <p>Os dados do formulário entram no rascunho do seu aplicativo de e-mail. Ao abrir uma rede social, o mapa ou o WhatsApp, você passa a usar o serviço do respectivo provedor.</p>
+    </div>
+  </div>
+</body>
+</html>

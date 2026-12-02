@@ -1,0 +1,28 @@
+.abrir-acessibilidade,.portal .abrir-acessibilidade{font:inherit;color:inherit;background:transparent;border:0;text-decoration:underline;text-underline-offset:.25em;cursor:pointer;padding:.4rem .15rem}
+.atalho-conteudo{position:fixed;top:.25rem;left:.25rem;z-index:30;padding:.7rem;background:#fff7e6;color:#352419;transform:translateY(-160%)}
+.atalho-conteudo:focus{transform:none}
+.painel-acessibilidade{box-sizing:border-box;width:min(29rem,94vw);max-height:90dvh;overflow:auto;padding:1.3rem;border:1px solid #8d735d;background:#fff9ec;color:#33261d;font:1rem/1.5 Manrope,system-ui,sans-serif;color-scheme:light}
+.painel-acessibilidade::backdrop{background:#201811aa}
+.painel-acessibilidade h2{font-size:1.65rem;margin:.1rem 0 .8rem}
+.painel-acessibilidade fieldset{display:grid;gap:.65rem;min-width:0;margin:0 0 1rem;padding:.8rem;border:1px solid #a6937d}
+.painel-acessibilidade legend{font-weight:750;padding:0 .3rem}
+.painel-acessibilidade label{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;min-height:2rem}
+.painel-acessibilidade input[type=checkbox]{width:1.15rem;height:1.15rem;accent-color:#883714}
+.painel-acessibilidade select,.painel-acessibilidade button{font:inherit;padding:.45rem .65rem}
+.painel-acessibilidade button{background:#893916;color:white;border:1px solid currentColor;cursor:pointer}
+.painel-acessibilidade button:disabled{opacity:.65;cursor:default}
+.painel-acessibilidade p{margin:0}.painel-acessibilidade [role=status]:empty{display:none}
+.monocromatico,.monocromatico dialog{filter:grayscale(1)}
+.alto-contraste{color-scheme:dark}
+.alto-contraste body,.alto-contraste body :where(header,main,section,article,nav,aside,footer,div,details,form,dialog,fieldset,figure,figcaption,p,h1,h2,h3,small,strong,span,label,summary,li,legend,b,button,input,textarea,select,a){
+  background-color:#080808!important;background-image:none!important;color:#fff!important;border-color:#fff!important;text-shadow:none!important;box-shadow:none!important
+}
+.alto-contraste :is(a,button,select,summary){text-decoration:underline!important;text-underline-offset:.18em}
+.alto-contraste :is(button,input,select,textarea){border:1px solid white!important}
+.alto-contraste :is([aria-current=page],[aria-pressed=true]){outline:2px solid #fff;outline-offset:-3px;font-weight:800}
+.alto-contraste :focus-visible{outline:3px dashed white!important;outline-offset:2px}
+.alto-contraste body::after,.alto-contraste .slide::after{display:none}
+.alto-contraste .fundo-modal{background:#000c!important}
+.alto-contraste .pular:not(:focus),.alto-contraste .atalho-conteudo:not(:focus){pointer-events:none}
+@media(max-width:65rem){.navegacao nav,.portal .topo{flex-wrap:wrap}.portal .topo{row-gap:.3rem}.navegacao nav{column-gap:.8rem}}
+@media(max-width:35rem){.navegacao{grid-template-columns:minmax(0,1fr) auto}.navegacao-acoes{flex-wrap:wrap;justify-content:flex-end}.resumo{grid-template-columns:repeat(auto-fit,minmax(min(7rem,100%),1fr))}.hero h1{overflow-wrap:anywhere}}
